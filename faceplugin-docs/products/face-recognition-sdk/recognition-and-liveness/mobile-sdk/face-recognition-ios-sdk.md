@@ -22,8 +22,8 @@ Status codes: **0** Success, **1** Invalid license, **2** Expired, **3** Not act
 
 You integrate from the repository itself. There is no CocoaPods spec and no package-server dependency.
 
-1. Clone the repository. `Package.swift` resolves `facerecognitionsdk.xcframework` from the [GitHub release](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest), so a normal build needs no manual step. To build against an engine you already have on disk, put it at `Frameworks/facerecognitionsdk.xcframework` and set `FACEPLUGIN_LOCAL_ENGINE=1`.
-2. In Xcode: **File → Add Package Dependencies → Add Local...**, choose the cloned folder, and add **FaceRecognitionKit** (and **FaceRecognitionCapture** for the capture coach) to your app target.
+1. Clone the repository. Download **`runtime.zip`** from the [GitHub Releases](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest) page and unzip it so you have `facerecognitionsdk.framework`, `FacePluginSDK.xcframework`, `FacePlugin.xcframework`, and `FaceDetect.xcframework` where the Xcode demo expects them (typically under `Frameworks/`). There is no remote SPM binary zip yet — the Release asset is `runtime.zip`, not `facerecognitionsdk.xcframework.zip`.
+2. Open **`FaceRecognitionSDK.xcodeproj`** for the demo, or for SPM: wrap `facerecognitionsdk.framework` into `Frameworks/facerecognitionsdk.xcframework` with `xcodebuild -create-xcframework`, then **File → Add Package Dependencies → Add Local...** and add **FaceRecognitionKit** (and **FaceRecognitionCapture** for the capture coach).
 3. Add `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` to `Info.plist`.
 4. Set **your** Signing Team. Demo bundle id: **`com.faceplugin.facerecognition.app`**. Physical iPhone, iOS 15+. Start the engine once at launch; the kit keeps every engine call on its own queue.
 

@@ -10,7 +10,7 @@ icon: circle-question
 
 ### What can Faceplugin ID Document Recognition (Document Reader) do?
 
-On-premise **passport OCR**, **MRZ reading**, ID card and driver license verification, barcode/QR, document type classification (**16,900** templates / **255** countries), and optional document authenticity. See [Document capabilities](../../products/id-document-recognition-sdk/capabilities.md) and [Passport OCR & ID verification](passport-ocr-and-id-verification.md).
+On-premise **passport OCR**, **MRZ reading**, ID card and driver license verification, barcode/QR, document type classification (**16,300+** templates / **254** countries), and optional document authenticity. See [Document capabilities](../../products/id-document-recognition-sdk/capabilities.md) and [Passport OCR & ID verification](passport-ocr-and-id-verification.md).
 
 ### Is Faceplugin a passport OCR SDK / MRZ reader?
 
@@ -58,7 +58,11 @@ Yes for Face Recognition, Face Liveness, and ID Document Recognition. Physical i
 
 ### How many ID document types are supported?
 
-**16,900** templates across **255** countries and territories. Download the [Supported documents PDF](../../products/id-document-recognition-sdk/capabilities.md#document-type-classification--worldwide-coverage).
+**16,300+** templates across **254** countries and territories; **14,645** of them have document-specific authenticity checks. Download the [Supported documents PDF](../../products/id-document-recognition-sdk/capabilities.md#document-type-classification--worldwide-coverage).
+
+### How often is the document database updated?
+
+Every **3–6 months**, with newly issued and redesigned documents. Each update is a replacement database file — no code changes or SDK upgrade required.
 
 ### Docker vs host machine code
 

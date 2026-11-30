@@ -54,7 +54,7 @@ Keep the bundle id **`com.faceplugin.faceliveness.app`** so the sample license k
 
 Download the four bundles from the [iOS release](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest) and place them at the repository root, next to `FaceLivenessSDK.xcodeproj`:
 
-`facerecognitionsdk.framework`, `FacePluginSDK.xcframework`, `FacePlugin.xcframework`, `FaceDetect.xcframework`
+`runtime.zip` from the [Recognition iOS Releases](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest): `facerecognitionsdk.framework`, `FacePluginSDK.xcframework`, `FacePlugin.xcframework`, `FaceDetect.xcframework`
 
 All four are **device only** (`ios-arm64`), which is why the app runs on a physical iPhone and not in the simulator.
 {% endstep %}

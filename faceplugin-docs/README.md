@@ -43,7 +43,7 @@ This documentation shows you how to choose the right SDK, install it on your pla
 
 ### What you can build
 
-* **Passport OCR & ID verification** — classify and read **16,900** document templates from **255** countries (MRZ — the machine-readable zone on passports — plus barcode and optional authenticity). Start: [ID Document capabilities](products/id-document-recognition-sdk/capabilities.md) · [Passport OCR guide](help/resources/passport-ocr-and-id-verification.md)
+* **Passport OCR & ID verification** — classify and read **16,300+** document templates from **254** countries (MRZ — the machine-readable zone on passports — plus barcode and optional authenticity). Start: [ID Document capabilities](products/id-document-recognition-sdk/capabilities.md) · [Passport OCR guide](help/resources/passport-ocr-and-id-verification.md)
 * **Face recognition & liveness** — offline 1:1 match, mobile 1:N Identify, standalone face anti-spoofing (passive everywhere, plus active challenges on mobile), or recognition + liveness in one server process. Start: [Face SDK capabilities](products/face-recognition-sdk/capabilities.md)
 
 Product hubs: [Face SDK](products/face-recognition-sdk/) · [ID Document SDK](products/id-document-recognition-sdk/)&#x20;
@@ -70,7 +70,7 @@ Each GitHub sample app is a complete application for testing. In production, use
 
 ### Our Products
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="image">Cover image</th><th data-hidden></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Face SDK</strong></td><td>Recognition and liveness on the server, and both together in one mobile SDK</td><td><a href="https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/face-recognition/mobile/identify.gif">https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/face-recognition/mobile/identify.gif</a></td><td></td><td><a href="products/face-recognition-sdk/">face-recognition-sdk</a></td></tr><tr><td><strong>ID Document SDK</strong></td><td>Passport OCR, authenticity-only liveness, and OCR + authenticity — 16,900 templates</td><td><a href="https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/document-reader/mobile/camera.png">https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/document-reader/mobile/camera.png</a></td><td></td><td><a href="products/id-document-recognition-sdk/">id-document-recognition-sdk</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="image">Cover image</th><th data-hidden></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Face SDK</strong></td><td>Recognition and liveness on the server, and both together in one mobile SDK</td><td><a href="https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/face-recognition/mobile/identify.gif">https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/face-recognition/mobile/identify.gif</a></td><td></td><td><a href="products/face-recognition-sdk/">face-recognition-sdk</a></td></tr><tr><td><strong>ID Document SDK</strong></td><td>Passport OCR, authenticity-only liveness, and OCR + authenticity — 16,300+ templates</td><td><a href="https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/document-reader/mobile/camera.png">https://raw.githubusercontent.com/Faceplugin-ltd/faceplugin-assets/main/screenshots/document-reader/mobile/camera.png</a></td><td></td><td><a href="products/id-document-recognition-sdk/">id-document-recognition-sdk</a></td></tr></tbody></table>
 
 ### Try our SDKs
 
@@ -105,7 +105,7 @@ Yes. All Faceplugin SDKs run on-device or on your own server. No cloud connectio
 
 **Which countries does the ID document SDK support?**
 
-The ID Document SDK recognizes 16,900 document templates from 255 countries, including passports and national ID cards, and reads MRZ and barcodes.
+The ID Document SDK recognizes 16,300+ document templates from 254 countries, including passports and national ID cards, and reads MRZ and barcodes.
 
 **Which platforms are supported?**
 

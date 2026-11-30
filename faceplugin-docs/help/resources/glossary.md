@@ -40,7 +40,7 @@ Short definitions for terms used across Faceplugin docs. For product choice, see
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **OCR**                   | Optical character recognition — reading printed text from the ID image.                                                                                                   |
 | **MRZ**                   | Machine-readable zone — the two or three lines of characters at the bottom of many passports and some IDs.                                                                |
-| **Document template**     | A known ID layout the engine can classify (Faceplugin catalogs **16,900** templates / **255** countries).                                                                 |
+| **Document template**     | A known ID layout the engine can classify (Faceplugin catalogs **16,300+** templates / **254** countries).                                                                 |
 | **Document authenticity** | Checks that the ID image is a physical document (not a screen reprint, etc.). Needs a Liveness-capable license on Document Recognition, or the Document Liveness product. |
 
 ## Licensing and servers

@@ -26,7 +26,7 @@ Need a vendor comparison? See [SDK comparison](../help/comparisons/).
 
 ### ID Document Recognition SDK: Passport, ID Card and Driver's License OCR
 
-The **ID Document Recognition SDK** reads **passports, national ID cards and driver's licenses**, either on-device or through an HTTP API. It supports **16,900 document templates from 255 countries**.
+The **ID Document Recognition SDK** reads **passports, national ID cards and driver's licenses**, either on-device or through an HTTP API. It supports **16,300+ document templates from 254 countries**.
 
 **Document authenticity checks** require a license that includes that feature. The exception is the Document Liveness Linux product, which provides authenticity checks on its own.
 
@@ -122,7 +122,7 @@ Best practices for an on-premise eKYC deployment:
 
 **Which Faceplugin SDK should I use for passport and ID card scanning?**
 
-Use the ID Document Recognition SDK. It reads passports, national ID cards and driver's licenses, supports 16,900 templates from 255 countries and reads MRZ and barcodes.
+Use the ID Document Recognition SDK. It reads passports, national ID cards and driver's licenses, supports 16,300+ templates from 254 countries and reads MRZ and barcodes.
 
 **Can I run face recognition and face liveness detection in one server?**
 

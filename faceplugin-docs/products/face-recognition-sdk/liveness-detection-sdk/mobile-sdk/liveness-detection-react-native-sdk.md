@@ -66,7 +66,7 @@ cd FaceLivenessDetection-ReactNative
 | iOS | four framework bundles | `ios/Frameworks/` |
 
 * Android release: [facerecognitionsdk.aar](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-Android/releases/tag/latest)
-* iOS release: [frameworks](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest) — `facerecognitionsdk`, `FacePluginSDK`, `FacePlugin`, `FaceDetect`
+* iOS release: [`runtime.zip`](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest) — `facerecognitionsdk.framework`, `FacePluginSDK`, `FacePlugin`, `FaceDetect`
 
 The podspec fails the build with the missing list if any bundle is absent.
 {% endstep %}

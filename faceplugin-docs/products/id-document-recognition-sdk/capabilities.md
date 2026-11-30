@@ -48,11 +48,22 @@ Where the document template defines them, Faceplugin decodes **1D/2D barcodes** 
 
 ### Document type classification — worldwide coverage
 
-Faceplugin classifies **16,900** document templates across **255** countries and territories: passports, IDs, licenses, visas, residence permits, and specialized cards.
+Faceplugin classifies **16,300+** document templates across **254** countries and territories: passports, IDs, licenses, visas, residence permits, and specialized cards.
+
+| Coverage                                   | Count                                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Document templates                         | **16,307**                                                                            |
+| Countries and territories                  | **254**                                                                               |
+| Templates with document-specific authenticity checks | **14,645**                                                                  |
+| Authenticity check types                   | **13** — see [Document security check fields](document-security-check-fields.md)      |
+
+The PDF lists every template with its country, type, year, MRZ / barcode / chip support, and the authenticity checks available for it. Priority markets come first, then all other countries A–Z.
 
 {% file src="../../.gitbook/assets/faceplugin-supported-documents.pdf" %}
-Faceplugin Supported Documents (PDF) — full catalog
+Faceplugin Supported Documents & Security Checks (PDF) — 16,307 templates, 254 countries
 {% endfile %}
+
+**Database updates:** the document and authenticity database is updated **every 3–6 months** with newly issued and redesigned documents. Each update is a versioned replacement database file — no code changes or SDK upgrade required.
 
 Confirm an uncommon series with [support](../../help/request-a-license-and-support.md) if needed.
 
@@ -133,7 +144,7 @@ Yes, when the document template includes an MRZ.
 
 **How many document types are supported?**
 
-**16,900** templates in **255** countries and territories — see the PDF above.
+**16,300+** templates in **254** countries and territories — see the PDF above.
 
 **Does Document Liveness read the MRZ?**
 
