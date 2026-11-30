@@ -62,7 +62,7 @@ cd FaceLivenessDetection-Flutter
 | iOS | four framework bundles | `ios/Frameworks/` |
 
 * Android release: [facerecognitionsdk.aar](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-Android/releases/tag/latest)
-* iOS release: [frameworks](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest) — `facerecognitionsdk`, `FacePluginSDK`, `FacePlugin`, `FaceDetect`
+* iOS release: [`runtime.zip`](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest) — `facerecognitionsdk.framework`, `FacePluginSDK`, `FacePlugin`, `FaceDetect`
 
 {% hint style="info" %}
 On Android the AAR goes in the **`libfacesdk` flat artifact module**, not in `android/libs/`. The Android Gradle Plugin refuses `implementation(files("….aar"))` on a library module, which is why the plugin depends on `:libfacesdk` instead.

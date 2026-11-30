@@ -11,7 +11,7 @@ icon: id-card
 
 **Faceplugin ID Document SDK** covers **document recognition** (OCR / MRZ / barcode), **authenticity-only liveness**, and **recognition + liveness** in one Document Reader engine.
 
-**Coverage:** **16,900** document templates across **255** countries and territories. Full list: [Supported documents PDF](capabilities.md#document-type-classification--worldwide-coverage). What the product can do: [Capabilities](capabilities.md).
+**Coverage:** **16,300+** document templates across **254** countries and territories. Full list: [Supported documents PDF](capabilities.md#document-type-classification--worldwide-coverage). What the product can do: [Capabilities](capabilities.md).
 
 * [**Recognition**](recognition.md) — OCR / MRZ overview (install via Document Reader platforms)
 * [**Liveness**](id-document-liveness-sdk/) — authenticity only, no OCR (port **8086**)
@@ -33,7 +33,7 @@ All processing stays on the device or in your own server — **NO** data leaves 
 
 * [x] ID card, passport, and driver license recognition
 * [x] MRZ, barcode, QR, and OCR
-* [x] Document detection and type classification (**16,900** templates)
+* [x] Document detection and type classification (**16,300+** templates)
 * [x] Live camera locate overlay on mobile
 * [x] Image quality analysis
 * [x] Face, portrait, and signature extraction
@@ -60,7 +60,7 @@ The engine classifies **passports, national IDs, driver licenses, visas, residen
 Faceplugin Supported Documents (PDF)
 {% endfile %}
 
-Coverage: **16,900** templates across **255** countries and territories — full list in the PDF. Confirm a specific series with [support](../../help/request-a-license-and-support.md) if needed.
+Coverage: **16,300+** templates across **254** countries and territories — full list in the PDF. Confirm a specific series with [support](../../help/request-a-license-and-support.md) if needed.
 
 ### Modes
 
@@ -73,7 +73,7 @@ Pick **Capabilities**, then a mode.
 * **Passport / ID onboarding** — classify the document, run OCR / MRZ / barcode (`recognize` / `documentRecognition`)
 * **Digital KYC** — extract fields and portrait crops for downstream face match
 * **Banking & fintech** — verify IDs on-device or via HTTP on port **8082**
-* **Government e-services** — read national IDs and licenses from **16,900** templates
+* **Government e-services** — read national IDs and licenses from **16,300+** templates
 * **Fraud prevention** — optional document authenticity when your license includes it (or use [Document Liveness](id-document-liveness-sdk/))
 
 ### Frequently Asked Questions
@@ -96,7 +96,7 @@ Only with a Liveness-capable license on this engine, or via the dedicated Docume
 
 **How many document types?**
 
-**16,900** templates in **255** countries — [PDF catalog](capabilities.md#document-type-classification--worldwide-coverage).
+**16,300+** templates in **254** countries — [PDF catalog](capabilities.md#document-type-classification--worldwide-coverage).
 
 ### Related documentation
 
