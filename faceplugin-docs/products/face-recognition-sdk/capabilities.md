@@ -66,7 +66,7 @@ Standalone presentation-attack detection in two modes:
 
 The server SDKs (Windows, Linux/Docker) are **passive only** — there is no active liveness over HTTP.
 
-In internal testing following **ISO/IEC 30107-3** at the default threshold, **no attack presentation was accepted on either platform** — **APCER 0%** on the phone and on the server. Genuine presentations wrongly rejected (**BPCER**) were **0.75%** on both platforms, across printed photos, screen replays (photo and video) and 3D masks. Both rates move with the threshold. This is an internal FacePlugin QA evaluation; these docs do **not** claim iBeta certification. See [Liveness](liveness-detection-sdk/) for the trade-off and how to choose a threshold.
+In internal testing following **ISO/IEC 30107-3** at the default threshold, **no attack presentation was accepted on either platform** — **APCER 0%** on the phone and on the server. Genuine presentations wrongly rejected (**BPCER**) were **3.3%** on both platforms, across printed photos, screen replays (photo and video) and 3D masks. Both rates move with the threshold. This is an internal FacePlugin QA evaluation; these docs do **not** claim iBeta certification. See [Liveness](liveness-detection-sdk/) for the trade-off and how to choose a threshold.
 
 Detects attack types including:
 
