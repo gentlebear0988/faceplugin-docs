@@ -31,10 +31,10 @@ Internal PAD evaluation following **ISO/IEC 30107-3**, passive mode at the defau
 
 | Measure | Phone (on-device SDK) | Server (HTTP API) |
 | ------- | --------------------- | ----------------- |
-| **BPCER** — a real face rejected | **0.75%** | **0.75%** |
+| **BPCER** — a real face rejected | **3.3%** | **3.3%** |
 | **APCER** — an attack accepted as a real face | **0%** | **0%** |
 
-Read the two rows together. At the default threshold the engine accepted **no attack presentation** on either platform (**APCER 0%**), and it paid for that on the bona fide side: **BPCER 0.75%** of genuine presentations were rejected.
+Read the two rows together. At the default threshold the engine accepted **no attack presentation** on either platform (**APCER 0%**), and it paid for that on the bona fide side: **BPCER 3.3%** of genuine presentations were rejected.
 
 **Both rates follow the threshold.** Leave it at 0.5 when an accepted attack is the expensive outcome. Lower it when a refused genuine user is — and expect APCER to rise as BPCER falls. On mobile you can often reduce bona fide rejections by raising the capture bar: better framing, a brighter prompt, a retry on a poor frame.
 
