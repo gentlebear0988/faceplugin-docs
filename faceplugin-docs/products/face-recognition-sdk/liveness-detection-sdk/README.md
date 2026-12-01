@@ -31,17 +31,15 @@ Internal PAD evaluation following **ISO/IEC 30107-3**, passive mode at the defau
 
 | Measure | Phone (on-device SDK) | Server (HTTP API) |
 | ------- | --------------------- | ----------------- |
-| **BPCER** — a real face rejected | **0%** | **0%** |
-| **APCER** — an attack accepted as a real face | **3.5–5.5%** | **0.5–1.5%** |
+| **BPCER** — a real face rejected | **0.75%** | **0.75%** |
+| **APCER** — an attack accepted as a real face | **0%** | **0%** |
 
-Read the two rows together. At the default threshold the engine turned away **no genuine presentation** on either platform, and it paid for that on the attack side: roughly 1 attack in 18–29 got through on the phone, and 1 in 67–200 on the server.
+Read the two rows together. At the default threshold the engine accepted **no attack presentation** on either platform (**APCER 0%**), and it paid for that on the bona fide side: **BPCER 0.75%** of genuine presentations were rejected.
 
-**Why the phone lets more through.** The server scores a finished image — chosen, full resolution, deliberately framed. The phone scores whatever the live camera produces, on hardware from an entry-level sensor to a flagship, in office light, daylight and low light. A dim, noisy or motion-blurred frame carries fewer of the cues that separate a print or a replayed screen from a real face. The capture stage, not the model, explains the gap.
-
-**Both rates follow the threshold.** Leave it at 0.5 when a refused genuine user is the expensive outcome. Raise it when an accepted attack is — and expect bona fide rejections to appear as APCER falls. On mobile you can often close the gap instead by raising the capture bar: better framing, a brighter prompt, a retry on a poor frame.
+**Both rates follow the threshold.** Leave it at 0.5 when an accepted attack is the expensive outcome. Lower it when a refused genuine user is — and expect APCER to rise as BPCER falls. On mobile you can often reduce bona fide rejections by raising the capture bar: better framing, a brighter prompt, a retry on a poor frame.
 
 {% hint style="info" %}
-This is an **internal FacePlugin QA evaluation**, not an independent laboratory result. These docs do **not** claim iBeta certification. A 0% BPCER means *no rejection was observed*, not that the rate is zero — for 600 presentations the one-sided 95% upper bound is about 0.5%. Ask Faceplugin for the full PAD evaluation report, or for a run at your own threshold on the devices you plan to ship.
+This is an **internal FacePlugin QA evaluation**, not an independent laboratory result. These docs do **not** claim iBeta certification. A 0% APCER means *no acceptance was observed* among the attack presentations in this run, not that the rate is proven zero. Ask Faceplugin for the full PAD evaluation report, or for a run at your own threshold on the devices you plan to ship.
 {% endhint %}
 
 This SDK is **standalone**. It does **not** enroll people or run 1:N. If you already use Face Recognition Identify on mobile, that flow already includes **passive 2D liveness**. Choose this product when you need anti-spoofing **without** face matching.
