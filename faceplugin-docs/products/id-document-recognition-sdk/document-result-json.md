@@ -67,7 +67,7 @@ Authenticity / document liveness (license-gated). Full key list: [Document secur
 
 Each group is `{ title, result, checks? }` or `{ title, score }` for pattern percent. Nested checks are omitted when they were not run.
 
-Needs authenticity `"normal"` on `recognize` / `"Authenticity": "normal"` on the server. `"none"` skips Security.
+On the server SDKs the Security block needs no request flag: authenticity runs by default and the block comes back when the license includes Liveness. `"verifyStrict": true` makes its overall status stricter. See [Scan options](../../integration/http-api/document-reader.md#scan-options). On the mobile SDKs it still follows the authenticity setting passed to `recognize`.
 
 ### Locate JSON (camera overlay only)
 

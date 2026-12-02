@@ -63,7 +63,7 @@ These surfaces are for evaluation only:
 
 * [Playground](https://playground.faceplugin.com/)
 * [Hugging Face Spaces](https://huggingface.co/Faceplugin-Ltd)
-* Gradio demos on ports 9002–9006
+* Gradio demos on ports 9006–9093 (ID Document Recognition + Liveness is **9082**)
 
 Do not point production traffic at them.
 
