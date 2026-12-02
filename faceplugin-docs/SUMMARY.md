@@ -62,6 +62,7 @@
       * [Linux](products/id-document-recognition-sdk/recognition-and-liveness/server-sdk/id-document-recognition-linux-sdk.md)
       * [Windows](products/id-document-recognition-sdk/recognition-and-liveness/server-sdk/id-document-recognition-windows-sdk.md)
       * [Node.js](products/id-document-recognition-sdk/recognition-and-liveness/server-sdk/id-document-recognition-node-sdk.md)
+      * [Native SDK API manual](products/id-document-recognition-sdk/recognition-and-liveness/server-sdk/document-sdk-api-manual.md)
 
 ## Integration
 

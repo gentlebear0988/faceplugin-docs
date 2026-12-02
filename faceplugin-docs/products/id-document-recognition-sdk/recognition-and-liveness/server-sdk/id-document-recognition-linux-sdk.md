@@ -7,7 +7,7 @@ icon: linux
 
 # Linux
 
-Fully on-premise **ID Document Recognition HTTP API for Linux / Docker**. Image: `faceplugin/document-reader`. Default port **8082**. Gradio **9002**.
+Fully on-premise **ID Document Recognition HTTP API for Linux / Docker**. Image: `faceplugin/document-reader`. Default port **8082**. Gradio demo **9082**.
 
 Reads ID cards, passports, and driver licenses. OCR, MRZ, barcode / QR, image quality, crops, and optional authenticity (document liveness).
 
@@ -124,8 +124,10 @@ IMG=$(base64 -w0 id-front.jpg)
 
 curl -s -X POST http://127.0.0.1:8082/api/documentProcess \
   -H 'Content-Type: application/json' \
-  -d "{\"images\":[{\"image\":\"$IMG\",\"page_idx\":0}],\"response\":{\"OCR\":\"normal\",\"Authenticity\":\"normal\"}}"
+  -d "{\"images\":[{\"image\":\"$IMG\",\"page_idx\":0}],\"options\":{}}"
 ```
+
+`"options": {}` is the full default scan — identity fields **and** authenticity. See [Scan options](#scan-options).
 
 **Postman:** import `postman/DocumentReader-API.postman_collection.json` from the repo. Base URL `http://127.0.0.1:8082`.
 
@@ -133,12 +135,43 @@ curl -s -X POST http://127.0.0.1:8082/api/documentProcess \
 
 ```
 pip3 install -r requirements-demo.txt
-DEMO_PORT=9002 API_BASE=http://127.0.0.1:8082 python3 demo.py
+DEMO_PORT=9082 API_BASE=http://127.0.0.1:8082 python3 demo
 ```
 
-Open [http://127.0.0.1:9002](http://127.0.0.1:9002). Tabs: Result, Liveness, Images, Raw JSON.
+Open [http://127.0.0.1:9082](http://127.0.0.1:9082). Tabs: **Fields**, **Liveness**, **Images**, **Raw JSON**, plus a **Scan settings** dialog holding every option below. Languages are picked from a searchable list of full names, not tokens, and the **Raw JSON** tab echoes the exact `requestOptions` that were sent.
 
 Parse the engine JSON with [Document result JSON](../../document-result-json.md).
+
+### Scan options <a href="#scan-options" id="scan-options"></a>
+
+The public option surface is a **keep-list**, sent under `options` or at the request root. Omit it, or send `{}`, for the full default scan: full identity + authenticity, all visual fields, all languages, image QA on `sharp` + `glare` + `cover`.
+
+| Key                                                     | What it does                                                 | Default            |
+| ------------------------------------------------------- | ------------------------------------------------------------ | ------------------ |
+| `lang`                                                  | Visual-zone OCR language filter, e.g. `["en","de-de"]`       | all                |
+| `checks`                                                | Image QA gates: `sharp`, `glare`, `cover`. `[]` sends no QA block | all three on       |
+| `checksStrict`                                          | A failed QA check fails the overall status                   | `false`            |
+| `verifyStrict`                                          | Stricter authenticity overall status                         | `false`            |
+| `photo.cropped`                                         | Image is already edge-cropped; skip locating                 | `false`            |
+| `fine.mergeNames`                                       | Prefer the longest name spelling across sources              | `true`             |
+| `fine.qa.minDpi` / `fine.qa.maxTilt` / `fine.qa.margin` | QA thresholds: DPI floor, tilt in degrees, edge indent %     | `150` / `10` / `0` |
+
+**On `checks`:** the list picks which of the three gates the SDK asks the engine for; `bounds`, `perspective` and `resolution` always come back, driven by the `fine.qa` thresholds. An empty list sends **no** image-QA block at all, so the engine falls back to its own built-in quality checks — it is not an off switch for `imageQuality` in the result.
+
+```json
+{
+  "lang": ["en"],
+  "checks": ["sharp", "glare", "cover"],
+  "checksStrict": true,
+  "verifyStrict": true,
+  "photo": { "cropped": true },
+  "fine": { "mergeNames": true, "qa": { "minDpi": 150, "maxTilt": 10, "margin": 0 } }
+}
+```
+
+Keys outside the list — `use`, `want`, `verify`, `reply`, `dates`, `ageMin`, and the old `response` flag block — are **ignored**, so older callers keep working unchanged. Legacy `isCropped` / `alreadyCropped` map to `photo.cropped`.
+
+Linking `libDocSDK` directly instead of calling the HTTP API? The `DocSDK_*` exports, the same options, and the full language token list are in the [Native SDK API manual](document-sdk-api-manual.md).
 
 ### Integrate into your own app
 
@@ -175,7 +208,8 @@ import sdk
 sdk.activate("license.txt")
 sdk.init_sdk()
 print(sdk.document_recognition([{"image": base64_front}]))
-print(sdk.document_process(images, options={"response": {"OCR": "normal", "Authenticity": "normal"}}))
+print(sdk.document_process(images, options={}))  # full default scan
+print(sdk.document_process(images, options={"lang": ["en"], "verifyStrict": True}))
 ```
 
 [Request a License & Support](../../../../help/request-a-license-and-support.md) · [Contact us](../../../../help/contact-us.md)
@@ -192,7 +226,7 @@ Yes. OCR, MRZ, barcode data and image crops come back in the same JSON response.
 
 **How do I turn on authenticity checks?**
 
-Call `documentProcess` with `"Authenticity": "normal"` in the `response` options, as in the test request above.
+They are on by default. `documentProcess` always runs identity fields plus authenticity, and the `security` block comes back when your license includes Liveness — no request flag is needed. Send `"verifyStrict": true` for the stricter authenticity status.
 
 **Why does my container crash on start?**
 
@@ -209,6 +243,7 @@ No. It is fully on-premise and runs on your own server.
 ### Related documentation
 
 * [Faceplugin ID Document Recognition Server SDK](./) · [Windows](id-document-recognition-windows-sdk.md) · [Glossary](../../../../help/resources/glossary.md)
+* [Native SDK API manual](document-sdk-api-manual.md) — `DocSDK_*` exports, scan options, language tokens
 * [Face Recognition Linux SDK](../../../face-recognition-sdk/recognition/server-sdk/face-recognition-linux-sdk.md)
 * [Face Liveness Detection Linux SDK](../../../face-recognition-sdk/liveness-detection-sdk/server-sdk/liveness-detection-linux-sdk.md)
 * [ID Document Liveness Linux SDK](../../id-document-liveness-sdk/server-sdk/id-document-liveness-linux-sdk.md)
