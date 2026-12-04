@@ -164,6 +164,8 @@ options.liveness = true    // passive anti-spoofing score -> the gate
 options.pose = true        // yaw / pitch / roll, in degrees -> the turn and tilt challenges
 options.eyes = true        // eyesOpen 0..1               -> blink
 options.expression = true  // smile, mouthOpen 0..1       -> smile
+// Optional detector tuning (Luxand defaults: fast / 640 / 0.64 / 100 / trim edges):
+// options.patchMode = "full"; options.patchSize = 512
 val faces = FaceRecognitionSDK.detect(bitmap, options)
 ```
 
