@@ -12,6 +12,7 @@ Published release notes for Faceplugin SDKs will be listed here.
 
 ### Documentation
 
+* **Mobile detect options** — Face Recognition Android / iOS Engine API documents detector controls on `DetectOptions` / `FaceRecognitionDetectOptions` (`patchMode`, `patchSize`, `detectionThreshold`, `maxFaces`, `keepPartialFaces`) with Luxand FaceSDK defaults (`fast`, `640`, `0.64`, `100`, trim edge faces).
 * **HTTP API hub** — shared and per-product endpoint reference under [HTTP API](../../integration/http-api/)
 * **Deploy and host** — [Architecture](../../integration/deploy-and-host/architecture.md), [Hosting requirements](../../integration/deploy-and-host/hosting-requirements.md), [Production deployment](../../integration/deploy-and-host/production-deployment.md)
 * **Recognition + Liveness is mobile only** — the combined server package is gone. On a server, run [Face Recognition](../../products/face-recognition-sdk/recognition/server-sdk/) on **8092** and [Face Liveness](../../products/face-recognition-sdk/liveness-detection-sdk/server-sdk/) on **8093** as two services.

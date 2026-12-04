@@ -330,6 +330,27 @@ public class FaceDetectionParam {
 
 Use `FaceDetectionParam.allAttributes()` when you want liveness, age, gender, emotion, and quality in one call.
 
+The kit maps that class onto the engine’s **`FaceRecognitionSDK.DetectOptions`**. Besides the attribute flags (`liveness`, `quality`, `pose`, `ageGender`, `eyes`, `expression`, `points`), `DetectOptions` also accepts detector controls. Defaults match Luxand FaceSDK’s global detector settings:
+
+| Field | Default | Effect |
+| --- | --- | --- |
+| `patchMode` | `"fast"` | `fast` / `mixed` / `full` (tiles for smaller faces) |
+| `patchSize` | `640` | Tile edge length (÷32, min 64) |
+| `detectionThreshold` | `0.64` | Detector score cutoff 0..1 |
+| `maxFaces` | `100` | Max faces returned |
+| `keepPartialFaces` | `false` | `true` keep edge-cut faces; Luxand `TrimOutOfScreenFaces=true` → default `false` |
+
+```kotlin
+val options = FaceRecognitionSDK.DetectOptions()
+options.liveness = true
+options.quality = true
+// Defaults already: patchMode=fast, patchSize=640, detectionThreshold=0.64, maxFaces=100
+options.patchMode = "full"       // optional — smaller faces in large photos
+options.patchSize = 512          // optional — tile size when patchMode is "full"
+val faces = FaceRecognitionSDK.detect(bitmap, options)
+// or: FaceRecognitionSDK.Image.from(bitmap).use { it.detect(options) }
+```
+
 **FaceBox**
 
 ```java

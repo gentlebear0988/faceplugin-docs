@@ -181,16 +181,43 @@ Below is the **raw engine**, `FaceRecognitionSDK` from `facerecognitionsdk.xcfra
 +(BOOL)isActivated;
 ```
 
-#### <mark style="color:orange;">detectImage:</mark> This API is used to detect faces and return engine JSON <a href="#detectimage" id="detectimage"></a>
+#### <mark style="color:orange;">detect / detectImage:</mark> This API is used to detect faces <a href="#detectimage" id="detectimage"></a>
 
 ```objectivec
-+(NSString*)detectImage:(UIImage*)image crop:(BOOL)crop;
-+(NSString*)detectImage:(UIImage*)image crop:(BOOL)crop flags:(FaceRecognitionDetectFlags)flags;
+// Preferred: one decoded frame for detect + template
+FaceRecognitionImage *frame = [FaceRecognitionImage fromUIImage:image];
+NSArray<FaceRecognitionFace *> *faces = [frame detect:options];
+NSData *feature = [frame templateForFace:faces.firstObject];
+[frame close];
+
+// Convenience one-shot
++(NSArray<FaceRecognitionFace *> *)detectImage:(UIImage *)image
+                                       options:(FaceRecognitionDetectOptions *)options;
 ```
 
-| **Input**        | <ul><li><strong>image</strong> (UIImage*): The input image</li><li><strong>flags</strong>: Estimators to run (<code>FaceRecognitionDetectAll</code>, <code>DetectLiveness</code>, …)</li></ul> |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Return value** | JSON string (Linux-compatible, same idea as HTTP `POST /api/detect`).                                                                                                                          |
+| **Input**        | <ul><li><strong>image</strong> / <strong>frame</strong>: The input image</li><li><strong>options</strong> (<strong>FaceRecognitionDetectOptions</strong>): Attribute flags and optional detector controls</li></ul> |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Return value** | Array of **FaceRecognitionFace** (bounds, score, optional liveness / quality / pose / age / gender / eyes / expression / points).                                                                                    |
+
+**FaceRecognitionDetectOptions** attribute flags (`liveness`, `quality`, `pose`, `ageGender`, `eyes`, `expression`, `points`) choose which fields are filled. Detector controls default to Luxand FaceSDK’s global settings:
+
+| Field | Default | Effect |
+| --- | --- | --- |
+| `patchMode` | `@"fast"` | `fast` / `mixed` / `full` (tiles for smaller faces) |
+| `patchSize` | `640` | Tile edge length (÷32, min 64) |
+| `detectionThreshold` | `0.64` | Detector score cutoff 0..1 |
+| `maxFaces` | `100` | Max faces returned |
+| `keepPartialFaces` | `false` | `true` keep edge-cut faces; Luxand `TrimOutOfScreenFaces=true` → default `false` |
+
+```swift
+let options = FaceRecognitionDetectOptions()
+options.liveness = true
+options.quality = true
+// Defaults already: patchMode=fast, patchSize=640, detectionThreshold=0.64, maxFaces=100
+options.patchMode = "full"        // optional — smaller faces in large photos
+options.patchSize = 512           // optional — tile size when patchMode is "full"
+let faces = frame.detect(options)
+```
 
 #### <mark style="color:orange;">qualityImage:</mark> This API is used to run face image quality checks <a href="#qualityimage" id="qualityimage"></a>
 
