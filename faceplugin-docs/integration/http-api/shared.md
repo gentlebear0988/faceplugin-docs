@@ -38,7 +38,7 @@ Process routes (`/api/detect`, `/api/liveness`, `/api/documentProcess`, and so o
 
 ### `GET /api/health`
 
-Check that the container or `run.bat` process is listening. **No license is required.**
+Check that the container or `python3 app.py` process is listening. **No license is required.**
 
 ```bash
 curl -s http://127.0.0.1:8092/api/health

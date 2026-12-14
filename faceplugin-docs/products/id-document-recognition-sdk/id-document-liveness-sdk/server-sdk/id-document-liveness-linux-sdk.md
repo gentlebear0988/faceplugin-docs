@@ -75,7 +75,7 @@ sudo docker compose logs -f
 Same `lib/cpu/` layout:
 
 ```
-./run.sh
+python3 app.py
 ```
 
 On Docker Desktop omit the `/etc/machine-id` volume for Hub and Compose runs.

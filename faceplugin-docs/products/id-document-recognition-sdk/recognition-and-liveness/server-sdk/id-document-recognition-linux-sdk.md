@@ -107,7 +107,7 @@ sudo docker compose logs -f
 Same `lib/cpu/` layout:
 
 ```
-./run.sh
+python3 app.py
 ```
 
 **Try online:** [Hugging Face Space](https://huggingface.co/spaces/Faceplugin-Ltd/ID-Document-Recognition-SDK) (Gradio UI → your Linux API).

@@ -31,10 +31,10 @@ Copy the CPU libraries from [Google Drive](https://drive.google.com/drive/folder
 
 ```
 pip install -r requirements.txt
-run.bat
+python app.py
 ```
 
-Demo UI: `run_demo.bat` after the API is up, then open [http://127.0.0.1:9082](http://127.0.0.1:9082).
+Demo UI: `python demo` after the API is up, then open [http://127.0.0.1:9082](http://127.0.0.1:9082).
 {% endstep %}
 
 {% step %}
@@ -122,7 +122,7 @@ Use `documentLiveness` or `documentProcess`. Both need a license that includes a
 
 **Do I need Docker to run it on Windows?**
 
-No. The Windows SDK runs natively with `run.bat`. Docker is used only for the Linux SDK.
+No. The Windows SDK runs natively with `python app.py`. Docker is used only for the Linux SDK.
 
 **Which documents does it read?**
 

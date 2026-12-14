@@ -124,10 +124,23 @@ sudo docker compose logs -f
 
 #### Option C — Native Linux (no Docker)
 
-Same `lib/cpu/` layout:
+```text
+Face-LivenessDetection-Linux/
+└── lib/cpu/
+        ├── libFaceLivenessSDK.so
+        ├── libonnxruntime.so
+        ├── libonnxruntime_providers_shared.so
+        └── fpmodels/
+                ├── det.fpx
+                ├── lmk.fpx
+                ├── live.fpx
+                └── deepfake.fpx
+```
+
+`det.fpx`, `lmk.fpx`, and `live.fpx` load at init. `deepfake.fpx` loads on the first deepfake call and is not in the repository today.
 
 ```
-./run.sh
+python3 app.py
 ```
 
 Default port **8093**. Gradio demo (`demo.py`) on **9093** (host only). The Docker Hub image is API-only.
