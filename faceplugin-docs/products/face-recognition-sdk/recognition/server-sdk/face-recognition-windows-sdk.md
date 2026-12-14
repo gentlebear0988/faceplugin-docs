@@ -38,15 +38,19 @@ Sizing: [Hosting requirements](../../../../integration/deploy-and-host/hosting-r
 `lib\cpu\` is empty on GitHub because the binaries and model packs are too large. Download the **Lite** or **Plus** Windows archive from the [GitHub release](https://github.com/Faceplugin-ltd/FaceRecognition-Windows/releases/tag/latest) and extract every file **directly** into `lib\cpu\`:
 
 ```
-FaceRecognition-Windows/
-└── lib/
-    └── cpu/
+Face-Recognition-Windows/
+└── lib/cpu/
         ├── FaceRecognitionSDK.dll
-        ├── facerec.dll
         ├── onnxruntime.dll
-        ├── far.fpk
-        └── ... (OpenCV, OpenSSL and VC++ runtime DLLs)
+        ├── onnxruntime_providers_shared.dll
+        └── fpmodels/
+                ├── det.fpx
+                ├── lmk.fpx
+                ├── attr.fpx
+                └── recog.fpx
 ```
+
+Recognition-only servers need these four models. `python app.py` puts `lib\cpu` on `PATH`.
 
 A nested folder breaks the run. The VC++ runtime DLLs ship inside `lib\cpu\`, so you do not need `vcredist`.
 {% endstep %}
@@ -56,10 +60,10 @@ A nested folder breaks the run. The VC++ runtime DLLs ship inside `lib\cpu\`, so
 
 ```batch
 pip install -r requirements.txt
-run.bat
+python app.py
 ```
 
-`run.bat` puts `lib\cpu` on `PATH` and starts the API on **8092**. It starts without a license, and prints your machine code.
+`python app.py` puts `lib\cpu` on `PATH` and starts the API on **8092**. It starts without a license, and prints your machine code.
 {% endstep %}
 
 {% step %}
@@ -75,7 +79,7 @@ Send it to Faceplugin. **Windows machine codes are unique to each PC**, so take 
 {% step %}
 #### Activate
 
-Paste the key at the `run.bat` prompt, or put it in `license.txt` and call:
+Paste the key at the `python app.py` prompt, or put it in `license.txt` and call:
 
 ```batch
 curl -s -X POST http://127.0.0.1:8092/api/activate -H "Content-Type: text/plain" --data-binary @license.txt
@@ -104,7 +108,7 @@ curl -s -X POST http://127.0.0.1:8092/api/v1/match -F "image1=@a.jpg" -F "image2
 
 ```batch
 pip install -r requirements-demo.txt
-run_demo.bat
+python demo.py
 ```
 
 Open [http://127.0.0.1:9092](http://127.0.0.1:9092). Tabs: Face Detection, Quality Assessment, 1:1 Verification, 1:N Identification, Gallery and API.
@@ -216,7 +220,7 @@ Every call returns `0` on success. The error codes are the same on both paths: `
 
 | Path | When to use |
 | ---- | ----------- |
-| **HTTP** (`app.py` via `run.bat`) | Any language. Keep this API running and send images to it. |
+| **HTTP** (`app.py` via `python app.py`) | Any language. Keep this API running and send images to it. |
 | **`sdk.py`** | Python on the **same** Windows machine as `lib\cpu\`. No HTTP hop. |
 
 Copy `sdk.py` and `lib\cpu\` into your project, put `lib\cpu` on `PATH`, then call `get_machine_code` → `activate` → `init_sdk` → detect / quality / feature / match / similarity. The gallery helpers live in `gallery.py`. You do not need Gradio in production.
@@ -241,7 +245,7 @@ Full reference: [Face Recognition HTTP API](../../../../integration/http-api/fac
 
 **Is there a Docker image for Windows?**
 
-No. Windows runs natively through `run.bat`. For containers, use [Face Recognition Docker](face-recognition-linux-sdk.md).
+No. Windows runs natively through `python app.py`. For containers, use [Face Recognition Docker](face-recognition-linux-sdk.md).
 
 **What is the difference between Lite and Plus?**
 
@@ -257,7 +261,7 @@ No. This product is CPU only; there is no `gpu\` package.
 
 **Where does the machine code come from?**
 
-`GET /api/machinecode`, or the `run.bat` log. Each Windows PC has its own code.
+`GET /api/machinecode`, or the `python app.py` log. Each Windows PC has its own code.
 
 ### Related documentation
 

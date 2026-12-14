@@ -23,7 +23,22 @@ Sizing: [Hosting requirements](../../../../integration/deploy-and-host/hosting-r
 {% step %}
 #### Copy the runtime
 
-Copy the CPU libraries from [Google Drive](https://drive.google.com/drive/folders/11xD987eHT00NUGiJZCNYSvwRadi0Nue5) into `lib\cpu\`.
+Copy the CPU libraries from [Google Drive](https://drive.google.com/drive/folders/11xD987eHT00NUGiJZCNYSvwRadi0Nue5) into `lib\cpu\`:
+
+```text
+Face-LivenessDetection-Windows/
+└── lib/cpu/
+        ├── FaceLivenessSDK.dll
+        ├── onnxruntime.dll
+        ├── onnxruntime_providers_shared.dll
+        └── fpmodels/
+                ├── det.fpx
+                ├── lmk.fpx
+                ├── live.fpx
+                └── deepfake.fpx
+```
+
+`det.fpx`, `lmk.fpx`, and `live.fpx` load at init. `deepfake.fpx` loads on the first deepfake call and is not in the repository today. Start with `python app.py`.
 {% endstep %}
 
 {% step %}
@@ -31,7 +46,7 @@ Copy the CPU libraries from [Google Drive](https://drive.google.com/drive/folder
 
 ```
 pip install -r requirements.txt
-run.bat
+python app.py
 ```
 {% endstep %}
 
@@ -134,7 +149,7 @@ A liveness score of 0.5 or higher counts as Real (`pass` is `true`).
 
 **Do I need Docker to run liveness detection on Windows?**
 
-No. The Windows SDK runs natively with Python and `run.bat`.
+No. The Windows SDK runs natively with Python and `python app.py`.
 
 **Can I run face recognition and liveness on the same Windows server?**
 

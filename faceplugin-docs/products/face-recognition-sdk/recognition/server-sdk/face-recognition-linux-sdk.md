@@ -116,11 +116,26 @@ sudo docker compose logs -f
 
 #### Option C — Native Linux (no Docker)
 
-Same `lib/cpu/` layout from the same release. Needs glibc **2.38+** (for example Ubuntu 24.04).
+Same release, this layout. Needs glibc **2.38+** (for example Ubuntu 24.04).
+
+```text
+Face-Recognition-Linux/
+└── lib/cpu/
+        ├── libFaceRecognitionSDK.so
+        ├── libonnxruntime.so.1
+        ├── libonnxruntime_providers_shared.so
+        └── fpmodels/
+                ├── det.fpx
+                ├── lmk.fpx
+                ├── attr.fpx
+                └── recog.fpx
+```
+
+Recognition-only servers need these four models.
 
 ```bash
 pip3 install -r requirements.txt
-./run.sh
+python3 app.py
 ```
 
 {% hint style="info" %}
