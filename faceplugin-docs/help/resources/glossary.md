@@ -60,7 +60,6 @@ Short definitions for terms used across Faceplugin docs. For product choice, see
 | Term          | Meaning                                                                                                                                                                    |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **NIST FRVT** | Face Recognition Vendor Test — Faceplugin Face Recognition is described as **evaluated** on FRVT.                                                                          |
-| **iBeta**     | Independent biometric testing lab often cited for liveness. These docs **do not** claim iBeta certification; ask Faceplugin for a certification statement if you need one. |
 
 ### Related documentation
 

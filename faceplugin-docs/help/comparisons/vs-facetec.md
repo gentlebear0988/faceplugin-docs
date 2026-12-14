@@ -24,7 +24,7 @@ Faceplugin ships **2D** on-premise engines: still-image or camera-frame matching
 | Document liveness product      | Yes (Linux)                                                                | ID tampering checks in Identity Check flow                           |
 | Flutter Face Liveness SDK      | Yes (`face_liveness_sdk`)                                                  | Check vendor                                                         |
 | Pricing model in public docs   | License key / machine code                                                 | Monthly 3D liveness usage + minimums (per FaceTec.com)               |
-| NIST / iBeta                   | NIST FRVT evaluated matching; no iBeta certification claimed in these docs | FaceTec publishes PAD certification claims — verify on FaceTec.com   |
+| NIST FRVT                      | NIST FRVT evaluated matching                                               | FaceTec publishes PAD certification claims — verify on FaceTec.com   |
 
 **Choose Faceplugin** when you want **unlimited on-prem inference after license**, 2D JPEG/`faceDetection` APIs, Docker Hub images, and a **separate** document OCR engine you combine yourself ([eKYC](../../getting-started/choose-a-product.md#combining-products-ekyc)).
 

@@ -26,7 +26,7 @@ Yes. Linux Docker and Windows expose an HTTP API on port **8092** (`/api/detect`
 
 ### What is passive liveness detection?
 
-The engine scores a camera frame or JPEG **without** a smile / turn-head challenge. It is the only mode the Face Liveness server SDK offers, and the default mode on mobile. These docs do **not** claim iBeta certification. Contact Faceplugin if you need a certification statement. See [Face SDK capabilities](../../products/face-recognition-sdk/capabilities.md).
+The engine scores a camera frame or JPEG **without** a smile / turn-head challenge. It is the only mode the Face Liveness server SDK offers, and the default mode on mobile. See [Face SDK capabilities](../../products/face-recognition-sdk/capabilities.md).
 
 ### What is the difference between active and passive liveness?
 

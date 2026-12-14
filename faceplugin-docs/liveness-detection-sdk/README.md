@@ -1,5 +1,5 @@
 ---
-description: Liveness Detection SDK - Fully On Premise - iBeta Level 2 Certified
+description: Liveness Detection SDK - Fully On Premise
 ---
 
 # Liveness Detection SDK
@@ -8,7 +8,7 @@ description: Liveness Detection SDK - Fully On Premise - iBeta Level 2 Certified
 
 Introducing our industry-leading **Liveness Detection SDK**, a **cross-platform, on-premise solution** designed for high-accuracy spoof detection. Utilizing advanced **3D passive liveness detection**, this SDK offers seamless and secure biometric verification without requiring any user interaction, making it ideal for smooth user experiences.
 
-Our SDK is **iBeta Level 2 compliant**, adhering to the highest standards of liveness detection, capable of detecting:
+The SDK detects:
 
 * **Printed photos**
 * **Screen replays**

@@ -1,8 +1,8 @@
 ---
 description: >-
-  Explore face recognition SDK React Native Plugin from Faceplugin Top-ranked on
-  NIST FRVT , coupled with an advanced iBeta level 2 liveness detection engine
-  that effectively safeguards against printed
+  Explore the Faceplugin face recognition SDK React Native plugin. Top-ranked on
+  NIST FRVT, with an on-premise liveness engine that safeguards against printed
+  photos, screen replay, and masks.
 layout:
   width: default
   title:
