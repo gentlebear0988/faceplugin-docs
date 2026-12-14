@@ -24,7 +24,6 @@ Faceplugin is an **on-premise SDK suite**: Face Recognition, standalone Face Liv
 | Passport OCR / ID card SDK                | Yes                                                                     | Check vendor (not the core Face SDK page)                  |
 | Document liveness                         | Yes (Linux 8086)                                                        | Check vendor                                               |
 | NIST FRVT (as claimed in Faceplugin docs) | Evaluated matching                                                      | Check vendor                                               |
-| iBeta / PAD certification                 | No iBeta certification claimed in these docs — ask Faceplugin           | Check vendor                                               |
 | License model                             | Offline license key / machine code                                      | Hardware, app id, USB token, online validation options     |
 
 **Choose Faceplugin** when you want a **documented HTTP Docker API** plus **ID OCR and document liveness** in the same vendor docs, with mobile 1:N Identify demos.

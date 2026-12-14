@@ -39,7 +39,7 @@ Read the two rows together. At the default threshold the engine accepted **no at
 **Both rates follow the threshold.** Leave it at 0.5 when an accepted attack is the expensive outcome. Lower it when a refused genuine user is — and expect APCER to rise as BPCER falls. On mobile you can often reduce bona fide rejections by raising the capture bar: better framing, a brighter prompt, a retry on a poor frame.
 
 {% hint style="info" %}
-This is an **internal FacePlugin QA evaluation**, not an independent laboratory result. These docs do **not** claim iBeta certification. A 0% APCER means *no acceptance was observed* among the attack presentations in this run, not that the rate is proven zero. Ask Faceplugin for the full PAD evaluation report, or for a run at your own threshold on the devices you plan to ship.
+This is an **internal FacePlugin QA evaluation**, not an independent laboratory result. A 0% APCER means *no acceptance was observed* among the attack presentations in this run, not that the rate is proven zero. Ask Faceplugin for the full PAD evaluation report, or for a run at your own threshold on the devices you plan to ship.
 {% endhint %}
 
 This SDK is **standalone**. It does **not** enroll people or run 1:N. If you already use Face Recognition Identify on mobile, that flow already includes **passive 2D liveness**. Choose this product when you need anti-spoofing **without** face matching.
