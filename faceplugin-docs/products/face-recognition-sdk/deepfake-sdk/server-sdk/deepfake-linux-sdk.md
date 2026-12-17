@@ -17,24 +17,37 @@ This app does not expose `/api/liveness`. Presentation-attack liveness stays on 
 
 {% stepper %}
 {% step %}
-#### Put the Face Liveness runtime in `lib/cpu/`
+#### Pull and run the Docker image
 
-Use the same CPU runtime as Face Liveness, and add `fpmodels/deepfake.fpx`.
+```
+sudo docker pull faceplugin/face-deepfake:latest
+sudo docker run -d --name faceplugin-face-deepfake \
+  --shm-size=2gb --privileged \
+  -p 8095:8095 \
+  -v /etc/machine-id:/etc/machine-id:ro \
+  faceplugin/face-deepfake:latest
+```
+
+{% hint style="warning" %}
+**All three flags are mandatory.** The image refuses a plain `docker run`. On start-up it checks that `/etc/machine-id` is a bind mount, that `/dev/shm` is at least ~1.9 GB, and that `CAP_SYS_ADMIN` is set — and exits with an error if any is missing. Without the mount the licence would bind to the container's own machine id rather than the host's.
+
+This means the image expects a **Linux host**, or a Linux VM that can satisfy those three conditions. Dropping the `/etc/machine-id` mount on Docker Desktop does not work around the check; the container exits.
+{% endhint %}
+
+A native run, or `docker compose up --build`, needs [runtime.zip](https://github.com/Faceplugin-ltd/FaceDeepfakeDetection-Docker/releases/tag/latest) extracted directly into `lib/cpu/`. The published image already contains it.
 
 ```text
-Face-Deepfake-Linux/
+FaceDeepfakeDetection-Docker/
 └── lib/cpu/
         ├── libFaceLivenessSDK.so
         ├── libonnxruntime.so
         ├── libonnxruntime_providers_shared.so
         └── fpmodels/
                 ├── det.fpx
-                ├── lmk.fpx
-                ├── live.fpx
                 └── deepfake.fpx
 ```
 
-`det.fpx`, `lmk.fpx`, and `live.fpx` load at init. `deepfake.fpx` loads on the first deepfake call.
+`det.fpx` loads at init. `deepfake.fpx` loads on the first deepfake call.
 {% endstep %}
 
 {% step %}
@@ -46,7 +59,7 @@ Native:
 python3 app.py
 ```
 
-Or build the image (it refuses a plain `docker run`; the same three flags as Face Liveness are required):
+Or, after `lib/cpu/` is filled, build locally:
 
 ```bash
 sudo docker compose up --build -d
