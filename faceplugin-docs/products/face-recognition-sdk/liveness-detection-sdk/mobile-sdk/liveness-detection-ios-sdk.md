@@ -1,7 +1,7 @@
 ---
 description: >-
   Faceplugin Face Liveness Detection iOS SDK. On-premise passive and active PAD
-  against photos, screens, masks, and deepfakes.
+  against photos, screens, and masks.
 icon: apple
 layout:
   width: default

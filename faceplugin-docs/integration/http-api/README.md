@@ -113,6 +113,7 @@ Import `postman/<Product>-API.postman_collection.json` from the repository you c
 * [Shared endpoints](shared.md) — health, machine code, activate
 * [Face Recognition HTTP API](face-recognition.md)
 * [Face Liveness HTTP API](face-liveness.md)
+* [Face Deepfake HTTP API](face-deepfake.md)
 * [ID Document Recognition HTTP API](document-reader.md)
 * [ID Document Liveness HTTP API](document-liveness.md)
 

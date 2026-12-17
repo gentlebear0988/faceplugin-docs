@@ -2,7 +2,7 @@
 description: >-
   Faceplugin Face Liveness Detection Mobile SDK. On-premise anti-spoofing for
   Android, iOS, Flutter, React Native, .NET MAUI and Ionic. Passive and active
-  liveness against photos, screens, 3D masks, and deepfakes.
+  liveness against photos, screens, and 3D masks.
 icon: mobile-screen
 ---
 
@@ -73,7 +73,7 @@ Both. The SDK scores a frame passively, and also ships a guided active flow that
 
 **What attacks does the mobile liveness SDK detect?**
 
-Printed photos, screen replays, 3D masks and deepfakes.
+Printed photos, screen replays, and 3D masks.
 
 **What score counts as a real face?**
 
