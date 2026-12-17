@@ -133,11 +133,10 @@ Face-LivenessDetection-Linux/
         └── fpmodels/
                 ├── det.fpx
                 ├── lmk.fpx
-                ├── live.fpx
-                └── deepfake.fpx
+                └── live.fpx
 ```
 
-`det.fpx`, `lmk.fpx`, and `live.fpx` load at init. `deepfake.fpx` loads on the first deepfake call and is not in the repository today.
+`det.fpx`, `lmk.fpx`, and `live.fpx` load at init. Deepfake scoring is a separate app — see [Face Deepfake Linux](../../deepfake-sdk/server-sdk/deepfake-linux-sdk.md).
 
 ```
 python3 app.py

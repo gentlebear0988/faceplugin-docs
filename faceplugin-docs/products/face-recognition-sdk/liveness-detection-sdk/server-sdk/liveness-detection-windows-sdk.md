@@ -34,11 +34,10 @@ Face-LivenessDetection-Windows/
         └── fpmodels/
                 ├── det.fpx
                 ├── lmk.fpx
-                ├── live.fpx
-                └── deepfake.fpx
+                └── live.fpx
 ```
 
-`det.fpx`, `lmk.fpx`, and `live.fpx` load at init. `deepfake.fpx` loads on the first deepfake call and is not in the repository today. Start with `python app.py`.
+`det.fpx`, `lmk.fpx`, and `live.fpx` load at init. Start with `python app.py`. Deepfake scoring is a separate app — see [Face Deepfake Windows](../../deepfake-sdk/server-sdk/deepfake-windows-sdk.md).
 {% endstep %}
 
 {% step %}

@@ -28,7 +28,7 @@ layout:
 
 # Face Liveness
 
-This API scores **one RGB JPEG** for presentation attacks. Examples include a printed photo, a screen replay, a mask, or a deepfake-style spoof.
+This API scores **one RGB JPEG** for presentation attacks. Examples include a printed photo, a screen replay, or a mask. Whole-frame deepfake scoring is a separate API on port **8095** — see [Face Deepfake HTTP API](face-deepfake.md).
 
 **PAD** means presentation attack detection (anti-spoofing).
 

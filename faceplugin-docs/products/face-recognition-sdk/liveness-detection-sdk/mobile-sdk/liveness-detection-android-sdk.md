@@ -1,7 +1,7 @@
 ---
 description: >-
   Faceplugin Face Liveness Detection Android SDK. On-premise passive and active
-  PAD against photos, screens, masks, and deepfakes.
+  PAD against photos, screens, and masks.
 icon: android
 layout:
   width: default

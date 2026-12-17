@@ -73,7 +73,8 @@ Detects attack types including:
 * Printed photos
 * Screen replays
 * 3D models / masks
-* Deepfake-style video (one type of spoof — not a separate deepfake product)
+
+Whole-frame deepfake scoring is [Face Deepfake](deepfake-sdk/), a separate server app on port **8095**. It uses the Face Liveness SDK.
 
 Score **≥ 0.5** → Real / pass (server default threshold in these docs).
 

@@ -10,7 +10,7 @@ icon: user-shield
 
 ### Overview
 
-**Faceplugin Face Liveness Detection SDK** is an on-premise **face anti-spoofing** / presentation-attack detection (PAD) engine. It answers: is a **live person** in front of the camera, or a printout, phone screen, 3D mask, or deepfake-style video?
+**Faceplugin Face Liveness Detection SDK** is an on-premise **face anti-spoofing** / presentation-attack detection (PAD) engine. It answers: is a **live person** in front of the camera, or a printout, phone screen, or 3D mask?
 
 **What it can do:** [Face SDK capabilities](../capabilities.md) (Liveness section) — passive anti-spoofing, mobile vs server, and when to use it versus Face Recognition Identify.
 
@@ -56,7 +56,8 @@ Capable of detecting:
 * **Printed photos**
 * **Screen replays**
 * **3D models**
-* **Deepfakes** (handled as one type of spoof attack — not a separate deepfake product)
+
+Whole-frame deepfake scoring is a separate server product: [Deepfake](../deepfake-sdk/).
 
 **Mobile** apps run a live camera and add the guided active flow on top. **Linux and Windows** expose a Face Liveness **API**: one RGB JPEG over `POST /api/liveness`. Score **0.5 or higher** is Real / pass.
 
