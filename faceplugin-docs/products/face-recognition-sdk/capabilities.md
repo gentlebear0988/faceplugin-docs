@@ -55,7 +55,7 @@ Mobile **1:N Identify** includes passive 2D liveness (default threshold **0.5**)
 | `POST /api/identify`   | 1:N gallery search |
 | `/api/persons`         | Enroll and manage people |
 
-Routes also answer under `/api/v1`. Image: `faceplugin/face-recognition` (tags `latest` for **Lite** and `latest-plus` for **Plus**). See [Docker](recognition/server-sdk/face-recognition-linux-sdk.md) · [Windows](recognition/server-sdk/face-recognition-windows-sdk.md).
+Routes also answer under `/api/v1`. Image: `faceplugin/face-recognition:latest`. See [Docker](recognition/server-sdk/face-recognition-linux-sdk.md) · [Windows](recognition/server-sdk/face-recognition-windows-sdk.md).
 
 ### Face Liveness Detection: Passive and Active Anti-Spoofing (PAD)
 

@@ -8,14 +8,7 @@ icon: linux
 
 # Docker
 
-Fully on-premise **Face Recognition API for Docker and native Linux**. Image: `faceplugin/face-recognition`. Default port **8092**.
-
-Two editions ship from the same image repository, and both expose the same API:
-
-| Edition | Docker tag | What it is |
-| ------- | ---------- | ---------- |
-| **Lite** | `faceplugin/face-recognition:latest` | The standard recognition engine |
-| **Plus** | `faceplugin/face-recognition:latest-plus` | The premium engine, for higher-accuracy deployments |
+Fully on-premise **Face Recognition API for Docker and native Linux**. Image: `faceplugin/face-recognition:latest`. Default port **8092**. The release holds one archive, **`runtime.zip`**, and that runtime is already inside the image.
 
 All processing stays on your server. **No** biometric data is sent to Faceplugin cloud.
 
@@ -34,11 +27,7 @@ Sizing: [Hosting requirements](../../../../integration/deploy-and-host/hosting-r
 #### Pull the image
 
 ```bash
-# Lite edition
 sudo docker pull faceplugin/face-recognition:latest
-
-# or the Plus edition
-sudo docker pull faceplugin/face-recognition:latest-plus
 
 sudo docker run -d --name faceplugin-face-recognition \
   --shm-size=2gb --privileged \
@@ -106,7 +95,7 @@ git clone https://github.com/Faceplugin-ltd/FaceRecognition-Docker.git
 cd FaceRecognition-Docker
 ```
 
-Download the **Lite** or **Plus** Linux archive from the [GitHub release](https://github.com/Faceplugin-ltd/FaceRecognition-Docker/releases/tag/latest) and put the files **directly** in `lib/cpu/`, then:
+Download **`runtime.zip`** from the [GitHub release](https://github.com/Faceplugin-ltd/FaceRecognition-Docker/releases/tag/latest) and put the files **directly** in `lib/cpu/`, then:
 
 ```bash
 # macOS/Windows Docker Desktop: remove the /etc/machine-id volume from docker-compose.yml first
@@ -325,10 +314,6 @@ Call order: `get_machine_code` → `activate` → `init_sdk` → detect / qualit
 **Is this a face recognition API?**
 
 Yes. The `faceplugin/face-recognition` image serves a face recognition REST API on port 8092, with detect, quality, template, 1:1 match and 1:N identify endpoints.
-
-**What is the difference between the Lite and Plus tags?**
-
-`latest` is the Lite edition and `latest-plus` is the Plus edition. They expose the same API, so you can switch between them without changing your integration.
 
 **How do I get the machine code for my license?**
 
