@@ -17,24 +17,22 @@ This app does not expose `/api/liveness`. Presentation-attack liveness stays on 
 
 {% stepper %}
 {% step %}
-#### Put the Face Liveness runtime in `lib\cpu\`
+#### Download `runtime.zip` into `lib\cpu\`
 
-Use the same CPU runtime as Face Liveness, and add `fpmodels\deepfake.fpx`.
+Download [runtime.zip](https://github.com/Faceplugin-ltd/FaceDeepfakeDetection-Windows/releases/tag/latest) and extract it directly into `lib\cpu\`.
 
 ```text
-Face-Deepfake-Windows/
+FaceDeepfakeDetection-Windows/
 └── lib/cpu/
         ├── FaceLivenessSDK.dll
         ├── onnxruntime.dll
         ├── onnxruntime_providers_shared.dll
         └── fpmodels/
                 ├── det.fpx
-                ├── lmk.fpx
-                ├── live.fpx
                 └── deepfake.fpx
 ```
 
-`det.fpx`, `lmk.fpx`, and `live.fpx` load at init. `deepfake.fpx` loads on the first deepfake call.
+`det.fpx` loads at init. `deepfake.fpx` loads on the first deepfake call.
 {% endstep %}
 
 {% step %}

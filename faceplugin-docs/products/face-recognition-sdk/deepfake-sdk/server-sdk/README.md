@@ -19,6 +19,6 @@ Success `data`:
 
 Typical order: `GET /api/machinecode` → send the machine code → `POST /api/activate` → `POST /api/deepfake`. Default port **8095**. Gradio demo on **9095**.
 
-The process loads the Face Liveness SDK. `initSDK` still needs `det.fpx`, `lmk.fpx`, and `live.fpx`. `deepfake.fpx` loads on the first call.
+The process loads the Face Liveness SDK. `det.fpx` loads at init. `deepfake.fpx` loads on the first call. Both are in the product `runtime.zip`.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td><strong>Linux</strong></td><td>Docker image you build locally, or native Linux. Port 8095.</td><td><a href="deepfake-linux-sdk.md">deepfake-linux-sdk.md</a></td></tr><tr><td></td><td><strong>Windows</strong></td><td>python app.py. Port 8095.</td><td><a href="deepfake-windows-sdk.md">deepfake-windows-sdk.md</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td><strong>Linux</strong></td><td><code>docker pull faceplugin/face-deepfake:latest</code>, or native Linux. Port 8095.</td><td><a href="deepfake-linux-sdk.md">deepfake-linux-sdk.md</a></td></tr><tr><td></td><td><strong>Windows</strong></td><td>python app.py. Port 8095.</td><td><a href="deepfake-windows-sdk.md">deepfake-windows-sdk.md</a></td></tr></tbody></table>
