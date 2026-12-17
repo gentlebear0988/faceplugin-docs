@@ -12,11 +12,11 @@ Face **Recognition** as an HTTP API on **your** machine: detect, quality, templa
 
 Typical call order: `GET /api/machinecode` → send the machine code → `POST /api/activate` → `POST /api/v1/detect` / `match` / `identify`. Default port **8092**, with the Gradio demo on **9092**.
 
-Each product ships in two editions — **Lite** (the standard engine) and **Plus** (the premium engine for higher-accuracy deployments). On Docker they are the `latest` and `latest-plus` tags; on Windows they are two archives on the release page.
+Each product has one runtime, **`runtime.zip`**. On Docker that runtime is inside `faceplugin/face-recognition:latest`. On Windows, download `runtime.zip` from the release page.
 
 For on-device apps, use [Mobile SDK](../../recognition-and-liveness/mobile-sdk/). Open-source Python samples: [Open Source](../open-source-windows-and-linux/).
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td><strong>Docker SDK</strong></td><td>Docker Hub image faceplugin/face-recognition, tags latest and latest-plus. Also runs natively on Linux.</td><td><a href="../../../../.gitbook/assets/linux-docker.png">linux-docker.png</a></td><td><a href="face-recognition-linux-sdk.md">face-recognition-linux-sdk.md</a></td></tr><tr><td></td><td><strong>Windows SDK</strong></td><td>Commercial HTTP API on port 8092. CPU only. No Docker.</td><td><a href="../../../../.gitbook/assets/windows.png">windows.png</a></td><td><a href="face-recognition-windows-sdk.md">face-recognition-windows-sdk.md</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td><strong>Docker SDK</strong></td><td>Docker Hub image faceplugin/face-recognition:latest. Also runs natively on Linux.</td><td><a href="../../../../.gitbook/assets/linux-docker.png">linux-docker.png</a></td><td><a href="face-recognition-linux-sdk.md">face-recognition-linux-sdk.md</a></td></tr><tr><td></td><td><strong>Windows SDK</strong></td><td>Commercial HTTP API on port 8092. CPU only. No Docker.</td><td><a href="../../../../.gitbook/assets/windows.png">windows.png</a></td><td><a href="face-recognition-windows-sdk.md">face-recognition-windows-sdk.md</a></td></tr></tbody></table>
 
 ```mermaid
 flowchart LR
@@ -41,10 +41,6 @@ Yes. Enroll people through `/api/v1/persons`, then call `POST /api/v1/identify`.
 **What is the difference between the Docker and Windows versions?**
 
 They expose the same API routes. Docker runs from the `faceplugin/face-recognition` image; Windows runs natively without Docker.
-
-**What is the difference between Lite and Plus?**
-
-The engine. Lite is the standard recognition engine, Plus is the premium engine for higher-accuracy deployments. The API and the file layout are the same.
 
 **Does the face recognition server work offline?**
 

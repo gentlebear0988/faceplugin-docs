@@ -12,12 +12,7 @@ Fully on-premise **commercial Face Recognition HTTP API for Windows**, with Pyth
 
 This is not the [Open Source Face Recognition Windows SDK](../open-source-windows-and-linux/open-source-face-recognition-windows-sdk.md), which is a smaller, lower-accuracy sample.
 
-Two editions ship on the release page, and both expose the same API and the same `lib\cpu\` layout:
-
-| Edition | What it is |
-| ------- | ---------- |
-| **Lite** | The standard recognition engine |
-| **Plus** | The premium engine, for higher-accuracy deployments |
+The release holds one archive, **`runtime.zip`**. Extract it into `lib\cpu\`.
 
 All processing stays on your machine. **No** biometric data is sent to Faceplugin cloud.
 
@@ -35,7 +30,7 @@ Sizing: [Hosting requirements](../../../../integration/deploy-and-host/hosting-r
 {% step %}
 #### Get the runtime
 
-`lib\cpu\` is empty on GitHub because the binaries and model packs are too large. Download the **Lite** or **Plus** Windows archive from the [GitHub release](https://github.com/Faceplugin-ltd/FaceRecognition-Windows/releases/tag/latest) and extract every file **directly** into `lib\cpu\`:
+`lib\cpu\` is empty on GitHub because the binaries and model packs are too large. Download **`runtime.zip`** from the [GitHub release](https://github.com/Faceplugin-ltd/FaceRecognition-Windows/releases/tag/latest) and extract every file **directly** into `lib\cpu\`:
 
 ```
 Face-Recognition-Windows/
@@ -246,10 +241,6 @@ Full reference: [Face Recognition HTTP API](../../../../integration/http-api/fac
 **Is there a Docker image for Windows?**
 
 No. Windows runs natively through `python app.py`. For containers, use [Face Recognition Docker](face-recognition-linux-sdk.md).
-
-**What is the difference between Lite and Plus?**
-
-Both editions expose the same API and install into `lib\cpu\`. Lite is the standard engine; Plus is the premium engine for higher-accuracy deployments.
 
 **Does the Windows server support 1:N search?**
 

@@ -64,7 +64,7 @@ Capability overview: [Face SDK capabilities](../products/face-recognition-sdk/ca
 | Ionic Cordova         | [FaceRecognition-LivenessDetection-Ionic-Cordova](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-Ionic-Cordova)     | Cordova plugin                                          | —                           |
 | .NET MAUI             | [FaceRecognition-LivenessDetection-DotNet-MAUI](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-DotNet-MAUI)         | `FaceSdk` (C#)                                          | —                           |
 | Windows (recognition) | [FaceRecognition-Windows](https://github.com/Faceplugin-ltd/FaceRecognition-Windows)                                                     | `sdk.py` + `app.py`                                     | API **8092**, demo **9092** |
-| Docker (recognition)  | [FaceRecognition-Docker](https://github.com/Faceplugin-ltd/FaceRecognition-Docker)                                                       | `faceplugin/face-recognition` (`latest`, `latest-plus`) | API **8092**, demo **9092** |
+| Docker (recognition)  | [FaceRecognition-Docker](https://github.com/Faceplugin-ltd/FaceRecognition-Docker)                                                       | `faceplugin/face-recognition:latest`                    | API **8092**, demo **9092** |
 
 ### Face Liveness Detection SDK: Anti-Spoofing
 

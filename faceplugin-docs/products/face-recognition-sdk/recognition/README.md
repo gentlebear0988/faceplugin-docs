@@ -9,7 +9,7 @@ icon: fingerprint
 
 **Face recognition on your own server**: detect, quality, template extraction, 1:1 verification, and 1:N identification against a local gallery. Port **8092**. These products do **not** expose `POST /api/liveness`.
 
-Both server products ship in a **Lite** and a **Plus** edition. They expose the same API, so you can switch between them without changing your integration.
+Each server product has one runtime, **`runtime.zip`**, and one Docker tag, `faceplugin/face-recognition:latest`.
 
 * **Capabilities:** [Face SDK capabilities](../capabilities.md) (Recognition section)
 * **Server:** [Server SDK](server-sdk/) — [Docker](server-sdk/face-recognition-linux-sdk.md) (`faceplugin/face-recognition`) · [Windows](server-sdk/face-recognition-windows-sdk.md)
