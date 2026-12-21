@@ -30,16 +30,16 @@ Sizing: [Hosting requirements](../../../../integration/deploy-and-host/hosting-r
 ```
 sudo docker pull faceplugin/face-liveness:latest
 sudo docker run -d --name faceplugin-face-liveness \
-  --shm-size=2gb --privileged \
+  --shm-size=2gb \
   -p 8093:8093 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/face-liveness:latest
 ```
 
 {% hint style="warning" %}
-**All three flags are mandatory.** The image refuses a plain `docker run`. On start-up it checks that `/etc/machine-id` is a bind mount, that `/dev/shm` is at least ~1.9 GB, and that `CAP_SYS_ADMIN` is set — and exits with an error if any is missing. Without the mount the licence would bind to the container's own machine id rather than the host's, so the machine code you were issued a key against would never match.
+**Both flags are mandatory.** The image refuses a plain `docker run`. On start-up it checks that `/etc/machine-id` is a bind mount and that `/dev/shm` is at least ~1.9 GB, and exits with an error if either is missing. Without the mount the licence would bind to the container's own machine id rather than the host's, so the machine code you were issued a key against would never match. `--privileged` is not needed.
 
-This means the image expects a **Linux host**, or a Linux VM that can satisfy those three conditions. Dropping the `/etc/machine-id` mount on Docker Desktop does not work around the check; the container exits.
+This means the image expects a **Linux host**, or a Linux VM that can satisfy those two conditions. Dropping the `/etc/machine-id` mount on Docker Desktop does not work around the check; the container exits.
 {% endhint %}
 {% endstep %}
 
@@ -96,7 +96,7 @@ For example:
 
 ```bash
 sudo docker run -d --name faceplugin-face-liveness-2 \
-  --shm-size=2gb --privileged \
+  --shm-size=2gb \
   -p 8085:8093 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/face-liveness:latest
@@ -104,7 +104,7 @@ sudo docker run -d --name faceplugin-face-liveness-2 \
 
 Activate each container with the same license key (`POST /api/activate` on each host port).
 
-Every container needs the same three flags as the first one — the start-up check applies to each.
+Every container needs the same two flags as the first one — the start-up check applies to each.
 
 ### Other ways to run
 

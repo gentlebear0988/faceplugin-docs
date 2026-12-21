@@ -22,16 +22,16 @@ This app does not expose `/api/liveness`. Presentation-attack liveness stays on 
 ```
 sudo docker pull faceplugin/face-deepfake:latest
 sudo docker run -d --name faceplugin-face-deepfake \
-  --shm-size=2gb --privileged \
+  --shm-size=2gb \
   -p 8095:8095 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/face-deepfake:latest
 ```
 
 {% hint style="warning" %}
-**All three flags are mandatory.** The image refuses a plain `docker run`. On start-up it checks that `/etc/machine-id` is a bind mount, that `/dev/shm` is at least ~1.9 GB, and that `CAP_SYS_ADMIN` is set — and exits with an error if any is missing. Without the mount the licence would bind to the container's own machine id rather than the host's.
+**Both flags are mandatory.** The image refuses a plain `docker run`. On start-up it checks that `/etc/machine-id` is a bind mount and that `/dev/shm` is at least ~1.9 GB, and exits with an error if either is missing. Without the mount the licence would bind to the container's own machine id rather than the host's. `--privileged` is not needed.
 
-This means the image expects a **Linux host**, or a Linux VM that can satisfy those three conditions. Dropping the `/etc/machine-id` mount on Docker Desktop does not work around the check; the container exits.
+This means the image expects a **Linux host**, or a Linux VM that can satisfy those two conditions. Dropping the `/etc/machine-id` mount on Docker Desktop does not work around the check; the container exits.
 {% endhint %}
 
 A native run, or `docker compose up --build`, needs [runtime.zip](https://github.com/Faceplugin-ltd/FaceDeepfakeDetection-Docker/releases/tag/latest) extracted directly into `lib/cpu/`. The published image already contains it.

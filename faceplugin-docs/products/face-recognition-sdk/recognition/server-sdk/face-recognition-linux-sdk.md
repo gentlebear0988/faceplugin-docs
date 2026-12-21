@@ -30,7 +30,7 @@ Sizing: [Hosting requirements](../../../../integration/deploy-and-host/hosting-r
 sudo docker pull faceplugin/face-recognition:latest
 
 sudo docker run -d --name faceplugin-face-recognition \
-  --shm-size=2gb --privileged \
+  --shm-size=2gb \
   -p 8092:8092 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/face-recognition:latest
@@ -78,7 +78,7 @@ On Linux, mount `/etc/machine-id` into each container so they share one machine 
 
 ```bash
 sudo docker run -d --name faceplugin-face-recognition-2 \
-  --shm-size=2gb --privileged \
+  --shm-size=2gb \
   -p 8093:8092 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/face-recognition:latest

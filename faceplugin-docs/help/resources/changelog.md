@@ -12,6 +12,7 @@ Published release notes for Faceplugin SDKs will be listed here.
 
 ### Documentation
 
+* **No `--privileged` for Linux Docker** — the Face Recognition, Face Liveness, Face Deepfake and ID Document images run with `--shm-size=2gb` and the host `/etc/machine-id` mount only. The machine code is unchanged, so existing licence keys keep working.
 * **Mobile detect options** — Face Recognition Android / iOS Engine API documents detector controls on `DetectOptions` / `FaceRecognitionDetectOptions` (`patchMode`, `patchSize`, `detectionThreshold`, `maxFaces`, `keepPartialFaces`) with Luxand FaceSDK defaults (`fast`, `640`, `0.64`, `100`, trim edge faces).
 * **HTTP API hub** — shared and per-product endpoint reference under [HTTP API](../../integration/http-api/)
 * **Deploy and host** — [Architecture](../../integration/deploy-and-host/architecture.md), [Hosting requirements](../../integration/deploy-and-host/hosting-requirements.md), [Production deployment](../../integration/deploy-and-host/production-deployment.md)

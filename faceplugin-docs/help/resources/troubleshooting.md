@@ -23,7 +23,7 @@ Physical device, `CAMERA` permission / `NSCameraUsageDescription`, arm64. Docume
 
 ### Docker starts then process calls fail
 
-Activate with `POST /api/activate`. Detached Compose does not prompt. `--shm-size` too small for Document Reader (`dcr.fpk`). Privileged + machine-id volume as in the README. Sizing and Docker flags: [Hosting requirements](../../integration/deploy-and-host/hosting-requirements.md). Endpoint contracts: [HTTP API](../../integration/http-api/).
+Activate with `POST /api/activate`. Detached Compose does not prompt. `--shm-size` too small for Document Reader (`dcr.fpk`). Mount the machine-id volume as in the README (`--privileged` is not needed). Sizing and Docker flags: [Hosting requirements](../../integration/deploy-and-host/hosting-requirements.md). Endpoint contracts: [HTTP API](../../integration/http-api/).
 
 ### `lib/cpu` “file not found”
 

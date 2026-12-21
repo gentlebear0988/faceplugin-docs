@@ -34,7 +34,7 @@ The image comes straight from Docker Hub, so there is nothing to download from G
 ```
 sudo docker pull faceplugin/document-reader:latest
 sudo docker run -d --name faceplugin-document-reader \
-  --shm-size=2gb --privileged \
+  --shm-size=2gb \
   -p 8082:8082 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/document-reader:latest
@@ -75,7 +75,7 @@ For example:
 
 ```bash
 sudo docker run -d --name faceplugin-document-reader-2 \
-  --shm-size=2gb --privileged \
+  --shm-size=2gb \
   -p 8083:8082 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/document-reader:latest

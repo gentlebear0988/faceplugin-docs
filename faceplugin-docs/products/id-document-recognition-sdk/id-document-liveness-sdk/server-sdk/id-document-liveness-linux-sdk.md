@@ -21,7 +21,7 @@ Sizing: [Hosting requirements](../../../../integration/deploy-and-host/hosting-r
 ```
 sudo docker pull faceplugin/document-liveness:latest
 sudo docker run -d --name faceplugin-document-liveness \
-  --shm-size=2gb --privileged \
+  --shm-size=2gb \
   -p 8086:8086 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/document-liveness:latest
@@ -43,7 +43,7 @@ For example:
 
 ```bash
 sudo docker run -d --name faceplugin-document-liveness-2 \
-  --shm-size=2gb --privileged \
+  --shm-size=2gb \
   -p 8087:8086 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/document-liveness:latest
