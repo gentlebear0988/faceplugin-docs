@@ -23,7 +23,7 @@ Sizing: [Hosting requirements](../../../../integration/deploy-and-host/hosting-r
 {% step %}
 #### Copy the runtime
 
-Copy the CPU libraries from [Google Drive](https://drive.google.com/drive/folders/11xD987eHT00NUGiJZCNYSvwRadi0Nue5) into `lib\cpu\`:
+Download **`runtime.zip`** from the [GitHub release](https://github.com/Faceplugin-ltd/FaceLivenessDetection-Windows/releases/tag/latest) and extract the files directly into `lib\cpu\`:
 
 ```text
 Face-LivenessDetection-Windows/

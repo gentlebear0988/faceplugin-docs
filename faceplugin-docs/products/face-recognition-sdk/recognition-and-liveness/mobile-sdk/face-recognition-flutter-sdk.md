@@ -297,7 +297,7 @@ Flutter 3.44+ and Dart 3.3+, with JDK 17+ for Android builds.
 
 **Is there a Face Liveness SDK for Flutter?**
 
-There is no public standalone one. Use the 2D liveness built into Identify, or the native Android and iOS Liveness SDKs.
+Yes. See the [Face Liveness Flutter SDK](../../liveness-detection-sdk/mobile-sdk/liveness-detection-flutter-sdk.md) (`face_liveness_sdk`), with passive and active modes. Use it when you need anti-spoofing without matching.
 
 **What is the default match threshold?**
 
@@ -311,6 +311,6 @@ No. They show the Android sample UI; the plugin wraps the native Android and iOS
 
 * [Faceplugin Face Recognition Mobile SDK](./) · [React Native](face-recognition-react-native-sdk.md) · [Glossary](../../../../help/resources/glossary.md)
 * [ID Document Recognition Flutter SDK](../../../id-document-recognition-sdk/recognition-and-liveness/mobile-sdk/id-document-recognition-flutter-sdk.md)
-* There is no public Face Liveness Flutter SDK — use Identify 2D liveness or native Android/iOS Liveness.
+* [Face Liveness Flutter SDK](../../liveness-detection-sdk/mobile-sdk/liveness-detection-flutter-sdk.md) — standalone anti-spoofing, passive and active
 * [Request a License](../../../../help/request-a-license-and-support.md) · [Status codes](../../../../help/resources/status-codes.md)
 * [Combining products (eKYC)](../../../../getting-started/choose-a-product.md) · [SDK comparison](../../../../help/comparisons/)

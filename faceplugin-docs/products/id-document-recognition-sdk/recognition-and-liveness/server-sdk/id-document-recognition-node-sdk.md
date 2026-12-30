@@ -13,7 +13,7 @@ Native `libDocSDK` is optional. Without it the server can run a demo stub (`DOCS
 
 ### Code
 
-{% embed url="https://github.com/Faceplugin-ltd/ID-Document-Recognition-Node" %}
+The source repository is not public. [Contact us](../../../../help/contact-us.md) if you need it, or use the public [Linux / Docker](id-document-recognition-linux-sdk.md) and [Windows](id-document-recognition-windows-sdk.md) servers, which you can call from Node.js over HTTP.
 
 ### Setup
 
@@ -24,8 +24,6 @@ npm start
 ```
 
 Web demos (React / Vue / Angular / JavaScript) can point at this process on **8082**.
-
-Also public: [Go](https://github.com/Faceplugin-ltd/ID-Document-Recognition-Go) and [C/C++](https://github.com/Faceplugin-ltd/ID-Document-Recognition-CPP) HTTP APIs with the same route family.
 
 ### APIs
 

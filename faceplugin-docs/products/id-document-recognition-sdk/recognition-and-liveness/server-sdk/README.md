@@ -42,7 +42,7 @@ Yes. Use `documentRecognition`. Authenticity-only checks are a separate product,
 
 **Which platforms does the server SDK support?**
 
-Linux with Docker (`faceplugin/document-reader`), Windows without Docker, and Node.js.
+Linux with Docker (`faceplugin/document-reader`) and Windows without Docker. Any language, including Node.js, can call the HTTP API.
 
 **Does the API send document images to the cloud?**
 

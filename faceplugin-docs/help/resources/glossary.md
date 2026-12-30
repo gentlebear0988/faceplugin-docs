@@ -49,7 +49,7 @@ Short definitions for terms used across Faceplugin docs. For product choice, see
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **License key**          | The activation string Faceplugin issues for your app id (mobile) or machine code (server). Paste it into `license.txt` or send it to `POST /api/activate`.                       |
 | **Machine code**         | Server fingerprint from `GET /api/machinecode` (or the API log). Send it when you request a server license. Docker and a native host on the same PC produce **different** codes. |
-| **Google Drive runtime** | Large native binaries (AAR, frameworks, `.so` / `.dll`, `.fpk`) linked from each platform page — not stored on GitHub.                                                           |
+| **Runtime package**      | Large native binaries (AAR, frameworks, `.so` / `.dll`, model files) linked from each platform page: GitHub Releases for Face SDKs, Google Drive for ID Document SDKs.                                                           |
 | **Port 8082**            | ID Document Recognition HTTP API                                                                                                                                                 |
 | **Port 8092**            | Face Recognition HTTP API (detect, quality, template, 1:1 match, 1:N identify)                                                                              |
 | **Port 8093**            | Face Liveness HTTP API                                                                                                                                                           |

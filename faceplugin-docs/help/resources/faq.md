@@ -34,7 +34,7 @@ The engine scores a camera frame or JPEG **without** a smile / turn-head challen
 
 ### Face Recognition liveness vs Face Liveness SDK?
 
-Identify on mobile includes passive **2D liveness** as part of matching. Standalone Face SDK **Liveness** is **anti-spoofing only** (no enroll / 1:N), and on mobile it adds an active challenge mode. See [Face SDK capabilities](../../products/face-recognition-sdk/capabilities.md).
+Identify on mobile can check passive **2D liveness** as part of matching. In the demo apps this check is **off by default**; turn it on in **Settings**. Standalone Face SDK **Liveness** is **anti-spoofing only** (no enroll / 1:N), and on mobile it adds an active challenge mode. See [Face SDK capabilities](../../products/face-recognition-sdk/capabilities.md).
 
 ### Can face recognition work completely offline?
 
@@ -46,7 +46,7 @@ Yes. That is the product model: phone, Windows/Linux host, or Docker on **your**
 
 ### Does the Faceplugin SDK require an internet connection?
 
-Not for inference after activation. You need a network only to clone GitHub, pull Docker Hub, download Google Drive runtimes, and to contact Faceplugin for a license.
+Not for inference after activation. You need a network only to clone GitHub, pull Docker Hub, download the runtime, and to contact Faceplugin for a license.
 
 ### Does Faceplugin support Flutter?
 
@@ -78,11 +78,11 @@ Mobile Identify default match **0.80**; server 1:N gallery **0.81**. Face Livene
 
 ### How large is the Android SDK?
 
-The GitHub repo is small. Native models (AAR + `.fpk` / engine) come from Google Drive and are large — that is why they are not on GitHub. Check the Google Drive folder size for the product you licensed.
+The git repository is small. The native engine and models are large, so they are downloaded separately: from GitHub Releases for the Face SDKs, and from Google Drive for the ID Document SDK. Check the file sizes there for the product you licensed.
 
 ### Is there a Node.js or C++ SDK?
 
-Document Reader has public Node / Go / C++ HTTP options. Face server integration is primarily HTTP (`curl` from any language) or Python `sdk.py` on the same host as `lib/cpu/`. See [Choose a product](../../getting-started/choose-a-product.md).
+There is no public Node.js, Go or C++ repository. Call the Document Reader HTTP API from any language, or link its [native library](../../products/id-document-recognition-sdk/recognition-and-liveness/server-sdk/document-sdk-api-manual.md) from C / C++. Face server integration is primarily HTTP (`curl` from any language) or Python `sdk.py` on the same host as `lib/cpu/`. See [Choose a product](../../getting-started/choose-a-product.md).
 
 ### Where are acronyms defined?
 

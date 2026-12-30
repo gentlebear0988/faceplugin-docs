@@ -39,7 +39,7 @@ On **Windows / Docker**, the HTTP API covers still-image **detect / quality / fe
 
 `templateExtraction` / `POST /api/feature` generates face templates that you can store in **your own database**. Faceplugin does not host your users' face data or provide a cloud-based person gallery.
 
-Mobile **1:N Identify** includes passive 2D liveness (default threshold **0.5**) as part of the identify flow. That is **not** the same as the standalone Liveness product below.
+Mobile **1:N Identify** includes passive 2D liveness (default threshold **0.5**) as part of the identify flow. In the demo apps this check is **off by default**; turn it on in **Settings**. That is **not** the same as the standalone Liveness product below.
 
 #### Face Recognition REST API (Port 8092)
 
@@ -64,7 +64,7 @@ Standalone presentation-attack detection in two modes:
 * **Passive** — the engine scores a single camera frame or JPEG **without** asking the user to do anything. Available on mobile and on the server.
 * **Active** — mobile only in this product (for a server, see [Recognition + Active Liveness server](recognition-and-liveness/README.md#on-the-server)). The face is scored for spoofing first, as an anti-spoofing gate; only a face that clears the gate is asked for a short shuffled sequence of challenges (blink, smile, turn left/right, look up/down, move closer). The result object reports the gate score and every challenge outcome.
 
-The server SDKs (Windows, Linux/Docker) are **passive only** — there is no active liveness over HTTP.
+The Face Liveness server SDKs (Windows, Linux/Docker) are **passive only**.
 
 In internal testing following **ISO/IEC 30107-3** at the default threshold, **no attack presentation was accepted on either platform** — **APCER 0%** on the phone and on the server. Genuine presentations wrongly rejected (**BPCER**) were **3.3%** on both platforms, across printed photos, screen replays (photo and video) and 3D masks. Both rates move with the threshold. This is an internal FacePlugin QA evaluation. See [Liveness](liveness-detection-sdk/) for the trade-off and how to choose a threshold.
 
@@ -105,9 +105,9 @@ Images: `faceplugin/face-liveness`. See [Linux](liveness-detection-sdk/server-sd
 
 | Mode                   | Available as                                                                                                                                                                                                                                                                                                                                                  |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Recognition            | [Server SDK](recognition/server-sdk/) (`faceplugin/face-recognition`, Lite and Plus) · [Open Source](recognition/open-source-windows-and-linux/)                                                                                                                                                                                                            |
+| Recognition            | [Server SDK](recognition/server-sdk/) (`faceplugin/face-recognition`) · [Open Source](recognition/open-source-windows-and-linux/)                                                                                                                                                                                                            |
 | Liveness               | [Mobile SDK](liveness-detection-sdk/mobile-sdk/) — Android, iOS, Flutter, React Native, Ionic Capacitor, Ionic Cordova and .NET MAUI (passive **and** active) · [Server SDK](liveness-detection-sdk/server-sdk/) (**8093**, passive only)                                                                                                                                                                                                                                                |
-| Recognition + Liveness | [Mobile SDK](recognition-and-liveness/mobile-sdk/) — Android, iOS, Flutter, React Native, .NET MAUI, Ionic Capacitor and Ionic Cordova. Mobile only. |
+| Recognition + Liveness | [Mobile SDK](recognition-and-liveness/mobile-sdk/) — Android, iOS, Flutter, React Native, .NET MAUI, Ionic Capacitor and Ionic Cordova · [Recognition + Active Liveness server](recognition-and-liveness/README.md#on-the-server) (**8094**) |
 
 ### Use cases
 

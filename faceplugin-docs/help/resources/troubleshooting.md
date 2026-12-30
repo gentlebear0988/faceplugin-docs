@@ -39,11 +39,11 @@ Use **Yarn 3** as `packageManager`. npm workspaces are not supported at the root
 
 ### Two products in one APK / one `lib/`
 
-Do not dump a second product’s Google Drive runtime into another product’s `lib/cpu/`. Run separate servers instead. See [Architecture](../../integration/deploy-and-host/architecture.md).
+Do not dump a second product’s runtime into another product’s `lib/cpu/`. Run separate servers instead. See [Architecture](../../integration/deploy-and-host/architecture.md).
 
 ### Still stuck
 
-Email [info@faceplugin.com](mailto:info@faceplugin.com) with: OS, GitHub repo name, activate/init code, and whether you used Docker or Google Drive.
+Email [info@faceplugin.com](mailto:info@faceplugin.com) with: OS, GitHub repo name, activate/init code, and whether you used Docker or a native runtime.
 
 ### Related documentation
 

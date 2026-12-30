@@ -115,7 +115,7 @@ git clone https://github.com/Faceplugin-ltd/FaceLivenessDetection-Docker.git
 cd FaceLivenessDetection-Docker
 ```
 
-Put the [Google Drive runtime](https://drive.google.com/drive/folders/1rFnw7VASLmA4q8NWenQgszFS8njRGEgt) files **directly** in `lib/cpu/`, then:
+Download **`runtime.zip`** from the [GitHub release](https://github.com/Faceplugin-ltd/FaceLivenessDetection-Docker/releases/tag/latest) and put the files **directly** in `lib/cpu/`, then:
 
 ```
 sudo docker compose up --build -d

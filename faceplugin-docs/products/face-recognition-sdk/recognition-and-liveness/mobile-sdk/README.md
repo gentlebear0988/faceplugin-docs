@@ -10,6 +10,10 @@ icon: mobile-screen
 
 On-device **Face Recognition + Liveness** for Android, iOS, Flutter, React Native, .NET MAUI and Ionic. Enroll people, run live **1:N Identify** with **passive 2D liveness**, and keep the templates in **your** database. Processing stays on the phone.
 
+{% hint style="warning" %}
+The liveness check on Identify is **off by default** in the demo apps. Turn it on in **Settings**. In your own app, reject any face whose liveness score is below your threshold before you accept a match.
+{% endhint %}
+
 Every platform wraps the same native engine, so the scores match. The engine binaries come from the [Android](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-Android/releases/tag/latest) and [iOS](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest) GitHub releases, and you integrate from the repositories themselves — there is no package-server dependency to add.
 
 Typical call order: `setActivation` → `init` → detect / extract template → `similarity` or VideoWorker (live 1:N). Defaults: Identify **0.80**, Liveness **0.5**, head pose **±20°**. The low-level VideoWorker call defaults to **0.67** when you pass no threshold.

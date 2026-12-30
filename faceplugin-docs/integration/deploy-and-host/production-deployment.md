@@ -37,7 +37,7 @@ Use this checklist after a first-run install works. These are **how you run** th
 4. Point your load balancer or orchestrator at `GET /api/health`. No license is required for health.
 5. Put the APIs behind **your** reverse proxy. End TLS at nginx, Caddy, or your cloud load balancer. Open only the ports you need.
 6. The APIs have **no built-in authentication**. Keep them on a private network and add authentication at your proxy. Block `POST /api/activate` from outside your admin network, because it replaces the stored license. Face Recognition (**8092**) sends no CORS headers unless you set `FACESDK_CORS_ORIGINS`. The other servers allow any origin (`*`). CORS is not security.
-7. Run **one container or process per product**. Run Face Recognition (**8092**) and, when you need server-side anti-spoofing, Face Liveness (**8093**) and Document Reader with authenticity (**8082**) instead of separate liveness-only services. To scale, add more containers. Follow the license and machine-code rules on each platform page.
+7. Run **one container or process per product**. Run Face Recognition (**8092**) for matching, Face Liveness (**8093**) when you need server-side face anti-spoofing, and Document Reader (**8082**) for OCR and document authenticity together. To scale, add more containers. Follow the license and machine-code rules on each platform page.
 8. Read logs from `docker logs` or process stdout. Faceplugin does not collect cloud telemetry from these apps.
 
 ### Stored biometric data

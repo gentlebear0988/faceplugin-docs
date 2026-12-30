@@ -42,7 +42,7 @@ Read the two rows together. At the default threshold the engine accepted **no at
 This is an **internal FacePlugin QA evaluation**, not an independent laboratory result. A 0% APCER means *no acceptance was observed* among the attack presentations in this run, not that the rate is proven zero. Ask Faceplugin for the full PAD evaluation report, or for a run at your own threshold on the devices you plan to ship.
 {% endhint %}
 
-This SDK is **standalone**. It does **not** enroll people or run 1:N. If you already use Face Recognition Identify on mobile, that flow already includes **passive 2D liveness**. Choose this product when you need anti-spoofing **without** face matching.
+This SDK is **standalone**. It does **not** enroll people or run 1:N. If you already use Face Recognition Identify on mobile, that flow already includes **passive 2D liveness** (off by default in the demo apps). Choose this product when you need anti-spoofing **without** face matching.
 
 ```mermaid
 flowchart LR

@@ -29,7 +29,7 @@ flowchart LR
   Challenges --> Result
 ```
 
-If you already use Face Recognition Identify on mobile, that flow already includes **passive 2D liveness**. Choose this product when you need anti-spoofing **without** enrollment.
+If you already use Face Recognition Identify on mobile, that flow already includes **passive 2D liveness** (off by default in the demo apps). Choose this product when you need anti-spoofing **without** enrollment.
 
 For JPEG-over-HTTP on Windows, Linux, and Docker, use [Server SDK](../server-sdk/) — passive only.
 

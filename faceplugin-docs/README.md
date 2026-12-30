@@ -48,13 +48,13 @@ This documentation shows you how to choose the right SDK, install it on your pla
 
 Product hubs: [Face SDK](products/face-recognition-sdk/) · [ID Document SDK](products/id-document-recognition-sdk/)&#x20;
 
-This documentation is the **integration** layer: clone a public GitHub sample, add the Google Drive runtime package or pull Docker Hub, activate a license, then call the APIs that repository actually exposes.
+This documentation is the **integration** layer: clone a public GitHub sample, add the runtime package or pull Docker Hub, activate a license, then call the APIs that repository actually exposes.
 
 ### How to use these docs
 
 1. Read **Capabilities** for the product you need (what it can do).
 2. Open **Mobile SDK** or **Server SDK**, then the **platform** page (Android, iOS, Flutter, React Native, Linux, Windows, …).
-3. Follow **Setup** / **How to run** to place the Google Drive runtime package and start the **GitHub sample app** for that product.
+3. Follow **Setup** / **How to run** to place the runtime package and start the **GitHub sample app** for that product.
 4. Copy the **machine code** if you run a server SDK, then [request a license](help/request-a-license-and-support.md).
 5. Use [Try it](getting-started/try-it.md) and the [HTTP API](integration/http-api/) to call the same server APIs from your app. Store templates and document JSON in **your** database.
 
@@ -62,7 +62,7 @@ Ports: Document **8082**, Face Recognition **8092**, Face Liveness **8093**, Rec
 
 For topology and sizing, see [Deploy and host](integration/deploy-and-host/).
 
-Native binaries are **not** on GitHub (too large). Each platform page links the Google Drive folder and the exact copy path.
+Native binaries are **not** in the git repositories (too large). Face SDK runtimes are on each repository's **GitHub Releases** page. ID Document SDK runtimes are on **Google Drive**. Each platform page has the link and the exact copy path.
 
 {% hint style="info" %}
 Each GitHub sample app is a complete application for testing. In production, use the runtime directly: copy the runtime, call `activate` → `init`, then call the processing APIs.
@@ -117,7 +117,7 @@ Copy the machine code from your server installation and submit it through Reques
 
 **Where do I download the SDK binaries?**
 
-Each platform page links to a Google Drive folder with the native binaries. GitHub hosts sample apps only.
+Face SDK runtimes are on each repository's GitHub Releases page. ID Document SDK runtimes are on Google Drive. Each platform page has the link. Docker Hub images already include the runtime.
 
 ### Related documentation
 

@@ -57,7 +57,7 @@ For eKYC, use the **combined** Document Reader image, and run Face Recognition a
 | Recognition + Active Liveness      | 4 cores                                    | 8 GB    | 8 GB     | 8 cores / 16 GB RAM / 16 GB disk | Docker: Linux host. Native Linux: glibc **2.38+**. Windows x64 | `--shm-size=2gb` and the `/etc/machine-id:ro` mount are both **required** |
 | ID Document Liveness (only)        | 2 cores                                    | 4 GB    | 4 GB     | 4 cores / 8 GB RAM / 8 GB disk | Align with Document Reader Linux                                                                               | `--shm-size=2gb` is **required**. On Linux mount `/etc/machine-id:ro`                 |
 
-For a typical eKYC box, plan **three** containers: Document Reader (**8082**), Face Recognition (**8092**) and Face Liveness (**8093**). Add RAM/CPU for each. Each container keeps its own `lib/cpu/` — do not mix product Drive folders. See [Architecture](architecture.md).
+For a typical eKYC box, plan **three** containers: Document Reader (**8082**), Face Recognition (**8092**) and Face Liveness (**8093**). Add RAM/CPU for each. Each container keeps its own `lib/cpu/` — do not mix product runtimes. See [Architecture](architecture.md).
 
 ### Docker rules
 
@@ -66,7 +66,7 @@ For a typical eKYC box, plan **three** containers: Document Reader (**8082**), F
 * Mount a volume at `/root/facesdk/data` for Face Recognition, or the 1:N gallery is lost when the container is recreated.
 * On Linux Engine, mounting `/etc/machine-id` lets several containers on the same host share one machine code for licensing.
 * A smaller `--shm-size` than required can crash Document Reader when `dcr.fpk` unpacks.
-* Docker Hub images already include the runtime. You do not need Google Drive for Option A Hub pulls.
+* Docker Hub images already include the runtime. You do not need to download one for Option A Hub pulls.
 
 ### Mobile devices
 

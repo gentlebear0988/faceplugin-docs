@@ -25,7 +25,7 @@ Published release notes for Faceplugin SDKs will be listed here.
 * **Face Liveness covers nine platforms** — Android, iOS, Flutter, React Native, Ionic Capacitor, Ionic Cordova and .NET MAUI on mobile, plus Windows and Linux/Docker on the server.
 * **New mobile liveness engine** — the mobile SDK now uses the Face Recognition engine build (`facerecognitionsdk.aar` / `facerecognitionsdk.framework` with the `FacePluginSDK`, `FacePlugin` and `FaceDetect` xcframeworks) in place of the retired `facelivenessdk`.
 * **One recognition runtime** — the Face Recognition server ships as `faceplugin/face-recognition:latest`, and as `runtime.zip` on the Windows and Docker release pages.
-* **Runtimes come from GitHub Releases** — the mobile engines and the server runtime packs are attached to each repository's release instead of a shared drive.
+* **Face SDK runtimes come from GitHub Releases** — the mobile engines and the server runtime packs are attached to each repository's release instead of a shared drive. ID Document SDK runtimes are still on Google Drive.
 * **.NET MAUI joins the mobile line-up** — see [.NET MAUI](../../products/face-recognition-sdk/recognition-and-liveness/mobile-sdk/face-recognition-dot-net-maui-sdk.md).
 * **Open source** — [Face Recognition](../../products/face-recognition-sdk/recognition/open-source-windows-and-linux/) now covers the Python, JavaScript, React and Vue SDKs, and [Face Liveness Detection](../../products/face-recognition-sdk/liveness-detection-sdk/open-source-face-liveness-detection-sdk.md) has a free MIT-0 SDK of its own.
 

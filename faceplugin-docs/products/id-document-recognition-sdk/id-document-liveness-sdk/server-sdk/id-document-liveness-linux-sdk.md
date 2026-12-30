@@ -62,7 +62,7 @@ git clone https://github.com/Faceplugin-ltd/ID-Document-Liveness-Detection-Docke
 cd ID-Document-Liveness-Detection-Docker
 ```
 
-Put the [Google Drive runtime](https://drive.google.com/drive/folders/1_V05Nvcdc3WfOPuyquFyGIW-4CDj8aAm) files **directly** in `lib/cpu/`, then:
+Put the [Google Drive runtime](https://drive.google.com/drive/folders/1ayvnPkxYq21wBvEav26BBsZK4_AEZ3ve) files **directly** in `lib/cpu/`, then:
 
 ```
 # macOS/Windows Docker Desktop: remove the /etc/machine-id volume from docker-compose.yml first

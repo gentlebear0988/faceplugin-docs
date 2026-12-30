@@ -544,7 +544,7 @@ Yes. Once activated with a license key bound to the demo app ID or your own, eve
 
 **What is the default face match threshold?**
 
-The demo's Identify threshold is 0.80. Mobile Identify also includes passive 2D liveness, with a default liveness threshold of 0.5.
+The demo's Identify threshold is 0.80. Mobile Identify also includes passive 2D liveness, with a default liveness threshold of 0.5. In the demo apps this check is **off by default**; turn it on in **Settings**.
 
 **What Android version and devices are supported?**
 

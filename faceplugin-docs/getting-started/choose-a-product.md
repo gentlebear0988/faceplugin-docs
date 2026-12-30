@@ -90,7 +90,7 @@ Capability overview: [Face SDK capabilities](../products/face-recognition-sdk/ca
 The mobile engine is the same build the Face Recognition product uses — `facerecognitionsdk.aar` with the public class `com.faceplugin.facerecognitionsdk.FaceRecognitionSDK` on Android, and `facerecognitionsdk.framework` plus the `FacePluginSDK.xcframework`, `FacePlugin.xcframework` (its `ios-arm64` slice is named `FacePPlugin.framework`) and `FaceDetect.xcframework` on iOS. Download it from the FaceRecognition-LivenessDetection-Android / -iOS GitHub releases.
 
 {% hint style="info" %}
-Face Recognition mobile apps already include **2D liveness on Identify**. Use the standalone Face Liveness product when you need anti-spoofing without enrollment / 1:N.
+Face Recognition mobile apps already include **2D liveness on Identify**. In the demo apps this check is **off by default**; turn it on in **Settings**. Use the standalone Face Liveness product when you need anti-spoofing without enrollment / 1:N.
 {% endhint %}
 
 ### ID Document Liveness SDK: Document Authenticity

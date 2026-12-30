@@ -60,7 +60,7 @@ cd FaceRecognition-LivenessDetection-ReactNative
 {% step %}
 #### Place native runtimes
 
-Native binaries are **not** on GitHub (too large).
+Native binaries are **not** in the git repository (too large).
 
 | Platform | File                     | Example app path              | Your own app path                                   |
 | -------- | ------------------------ | ----------------------------- | --------------------------------------------------- |
@@ -340,7 +340,7 @@ React Native 0.74.x. The example uses 0.74.5.
 
 **Is there a Face Liveness SDK for React Native?**
 
-There is no public standalone one. Identify includes 2D liveness.
+Yes. See the [Face Liveness React Native SDK](../../liveness-detection-sdk/mobile-sdk/liveness-detection-react-native-sdk.md) (`face-liveness-sdk`), with passive and active modes. Use it when you need anti-spoofing without matching.
 
 **Are the screenshots React Native?**
 
@@ -350,6 +350,6 @@ No. They show the Android sample UI; the package wraps the native engines.
 
 * [Faceplugin Face Recognition Mobile SDK](./) · [Flutter](face-recognition-flutter-sdk.md) · [Glossary](../../../../help/resources/glossary.md)
 * [ID Document Recognition React Native SDK](../../../id-document-recognition-sdk/recognition-and-liveness/mobile-sdk/id-document-recognition-react-native-sdk.md)
-* There is no public Face Liveness React Native SDK — use Identify 2D liveness or native Android/iOS Liveness.
+* [Face Liveness React Native SDK](../../liveness-detection-sdk/mobile-sdk/liveness-detection-react-native-sdk.md) — standalone anti-spoofing, passive and active
 * [Request a License](../../../../help/request-a-license-and-support.md) · [Status codes](../../../../help/resources/status-codes.md)
 * [Combining products (eKYC)](../../../../getting-started/choose-a-product.md) · [SDK comparison](../../../../help/comparisons/)

@@ -103,7 +103,7 @@ Yes. After you activate it with a license key, face matching works with no inter
 
 **Is face liveness detection included?**
 
-Mobile Identify includes passive 2D liveness. For standalone anti-spoofing, use the Face Liveness SDK. On a server, run Face Liveness on port 8093 beside Face Recognition, or use the Recognition + Active Liveness server on port 8094.
+Mobile Identify includes passive 2D liveness. In the demo apps this check is **off by default**; turn it on in **Settings**. For standalone anti-spoofing, use the Face Liveness SDK. On a server, run Face Liveness on port 8093 beside Face Recognition, or use the Recognition + Active Liveness server on port 8094.
 
 **Is there a face recognition API?**
 

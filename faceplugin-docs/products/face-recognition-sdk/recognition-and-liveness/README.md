@@ -8,7 +8,7 @@ icon: layer-group
 
 # Recognition + Liveness
 
-**Face recognition and liveness together, on the device.** Enroll a person, run **1:N Identify** against everyone enrolled, and check **passive 2D liveness** in the same pass — all without a server.
+**Face recognition and liveness together, on the device.** Enroll a person, run **1:N Identify** against everyone enrolled, and check **passive 2D liveness** in the same pass — all without a server. In the demo apps this check is **off by default**; turn it on in **Settings**.
 
 The combined product runs **on the device**. See [Mobile SDK](mobile-sdk/) for Android, iOS, Flutter, React Native, .NET MAUI, Ionic Capacitor and Ionic Cordova.
 
