@@ -113,7 +113,7 @@ export async function enroll(uri: string, name: string) {
 
 // 3. Live 1:N against everyone you stored.
 export async function startIdentify(people: Person[]) {
-  await startVideoWorker({ matchThreshold: 0.67 });
+  await startVideoWorker({ matchThreshold: 0.8 });
   await syncVideoWorkerDatabase(people.map(p => p.template));
   // feed camera frames with addVideoWorkerFrame(frame)
   return () => stopVideoWorker();
@@ -121,7 +121,7 @@ export async function startIdentify(people: Person[]) {
 
 // 4. Or compare two templates yourself, 1:1.
 const score = await similarity(templateA, templateB);
-const samePerson = score >= 0.67;
+const samePerson = score >= 0.8;
 ```
 
 {% hint style="info" %}

@@ -14,7 +14,7 @@ icon: id-card
 **Coverage:** **16,300+** document templates across **254** countries and territories. Full list: [Supported documents PDF](capabilities.md#document-type-classification--worldwide-coverage). What the product can do: [Capabilities](capabilities.md).
 
 * [**Recognition**](recognition.md) — OCR / MRZ overview (install via Document Reader platforms)
-* [**Liveness**](id-document-liveness-sdk/) — authenticity only, no OCR (port **8086**)
+* [**Liveness**](id-document-liveness-sdk/) — authenticity only, no OCR (port **8084**)
 * [**Recognition + Liveness**](recognition-and-liveness/) — Document Reader mobile + server (**recommended** for eKYC)
 
 It is **not** a face matching SDK — use the [Face SDK](../face-recognition-sdk/) after you have a selfie.
@@ -48,7 +48,7 @@ All processing stays on the device or in your own server — **NO** data leaves 
 | ID card and driver license OCR   | Same APIs                                                                                                                         |
 | Barcode / QR                     | Same APIs                                                                                                                         |
 | Document verification API (HTTP) | Linux / Windows port **8082**                                                                                                     |
-| Authenticity without OCR         | Dedicated [ID Document Liveness](id-document-liveness-sdk/) on Linux **8086**, or `documentLiveness` on this engine when licensed |
+| Authenticity without OCR         | Dedicated [ID Document Liveness](id-document-liveness-sdk/) on Linux **8084**, or `documentLiveness` on this engine when licensed |
 
 Every platform returns the same field set: [Document result JSON](document-result-json.md). Authenticity names: [Document security check fields](document-security-check-fields.md). Deep dive: [Capabilities](capabilities.md).
 
@@ -66,7 +66,7 @@ Coverage: **16,300+** templates across **254** countries and territories — ful
 
 Pick **Capabilities**, then a mode.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td><strong>Capabilities</strong></td><td>Recognition, authenticity-only liveness, and OCR + authenticity.</td><td><a href="capabilities.md">capabilities.md</a></td></tr><tr><td></td><td><strong>Recognition</strong></td><td>OCR / MRZ overview — platforms under Recognition + Liveness.</td><td><a href="recognition.md">recognition.md</a></td></tr><tr><td></td><td><strong>Liveness</strong></td><td>Authenticity-only Linux API on port 8086.</td><td><a href="id-document-liveness-sdk/">id-document-liveness-sdk</a></td></tr><tr><td></td><td><strong>Recognition + Liveness</strong></td><td>Document Reader mobile + server — recommended for eKYC.</td><td><a href="recognition-and-liveness/">recognition-and-liveness</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td><strong>Capabilities</strong></td><td>Recognition, authenticity-only liveness, and OCR + authenticity.</td><td><a href="capabilities.md">capabilities.md</a></td></tr><tr><td></td><td><strong>Recognition</strong></td><td>OCR / MRZ overview — platforms under Recognition + Liveness.</td><td><a href="recognition.md">recognition.md</a></td></tr><tr><td></td><td><strong>Liveness</strong></td><td>Authenticity-only Linux API on port 8084.</td><td><a href="id-document-liveness-sdk/">id-document-liveness-sdk</a></td></tr><tr><td></td><td><strong>Recognition + Liveness</strong></td><td>Document Reader mobile + server — recommended for eKYC.</td><td><a href="recognition-and-liveness/">recognition-and-liveness</a></td></tr></tbody></table>
 
 ### Use cases
 

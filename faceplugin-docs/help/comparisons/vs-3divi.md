@@ -22,7 +22,7 @@ Faceplugin is an **on-premise SDK suite**: Face Recognition, standalone Face Liv
 | Linux Docker Hub HTTP API                 | Yes (`faceplugin/face-recognition`, `face-liveness`, `document-reader`) | Check vendor (local license server mentioned for Docker)   |
 | Standalone face anti-spoofing product     | Yes (passive `POST /api/liveness`)                                      | Liveness as Face SDK estimator; BAF / other products exist |
 | Passport OCR / ID card SDK                | Yes                                                                     | Check vendor (not the core Face SDK page)                  |
-| Document liveness                         | Yes (Linux 8086)                                                        | Check vendor                                               |
+| Document liveness                         | Yes (Linux 8084)                                                        | Check vendor                                               |
 | NIST FRVT (as claimed in Faceplugin docs) | Evaluated matching                                                      | Check vendor                                               |
 | License model                             | Offline license key / machine code                                      | Hardware, app id, USB token, online validation options     |
 

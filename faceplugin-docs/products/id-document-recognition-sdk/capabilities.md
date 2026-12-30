@@ -2,7 +2,7 @@
 description: >-
   Faceplugin ID Document SDK capabilities: passport OCR / MRZ, document
   authenticity (Recognition + Liveness license), and authenticity-only Document
-  Liveness on port 8086.
+  Liveness on port 8084.
 icon: list-check
 ---
 
@@ -13,7 +13,7 @@ What the Faceplugin **ID Document SDK** can do — **recognition**, **liveness**
 | Mode                       | What you get                                                 | Start install                                       |
 | -------------------------- | ------------------------------------------------------------ | --------------------------------------------------- |
 | **Recognition**            | OCR, MRZ, barcode, classify, crops (port **8082** / mobile)  | [Recognition](recognition.md)                       |
-| **Liveness**               | Authenticity only — no OCR (port **8086**)                   | [Liveness](id-document-liveness-sdk/)               |
+| **Liveness**               | Authenticity only — no OCR (port **8084**)                   | [Liveness](id-document-liveness-sdk/)               |
 | **Recognition + Liveness** | OCR plus document authenticity in one Document Reader engine | [Recognition + Liveness](recognition-and-liveness/) |
 
 ```mermaid
@@ -86,7 +86,7 @@ Images: [Linux](recognition-and-liveness/server-sdk/id-document-recognition-linu
 
 Dedicated **ID Document Liveness** checks whether the image is a **physical ID** or an attack (screen replay, printout, digital source, substituted portrait). **No OCR / MRZ / barcode.**
 
-* Public SDK today: **Linux / Docker** on port **8086**
+* Public SDK today: **Linux / Docker** on port **8084**
 * Route: `POST /api/documentLiveness` after `POST /api/activate`
 * Field names: [Document security check fields](document-security-check-fields.md)
 
@@ -98,20 +98,20 @@ This is **not** face anti-spoofing — use the [Face SDK](../face-recognition-sd
 
 With a **Liveness-capable license**, the Document Reader engine runs **document authenticity** alongside OCR on the same process (port **8082** / mobile). Same security field names as Document Liveness.
 
-Prefer authenticity **without** reading fields? Use dedicated Liveness on **8086**.
+Prefer authenticity **without** reading fields? Use dedicated Liveness on **8084**.
 
 ## Which mode to pick
 
 | Need                                               | Mode                       |
 | -------------------------------------------------- | -------------------------- |
 | Passport OCR / MRZ / barcode                       | **Recognition**            |
-| Authenticity gate without reading PII              | **Liveness** (**8086**)    |
+| Authenticity gate without reading PII              | **Liveness** (**8084**)    |
 | OCR and authenticity in one Document Reader engine | **Recognition + Liveness** |
 
 ## eKYC: document then face
 
 1. Capture ID → Document Recognition (**8082** or mobile).
-2. Optional document authenticity (same engine or Document Liveness **8086**).
+2. Optional document authenticity (same engine or Document Liveness **8084**).
 3. Capture selfie → [Face SDK](../face-recognition-sdk/capabilities.md) liveness / match (**8093** / **8092** / mobile).
 4. Compare portrait crop to selfie with Face Recognition.
 
@@ -122,7 +122,7 @@ See [Combining products](../../getting-started/choose-a-product.md#combining-pro
 | Mode                   | Surfaces                                                                                                                         |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Recognition            | OCR via Document Reader — install under [Recognition + Liveness](recognition-and-liveness/)                                      |
-| Liveness               | [Server](id-document-liveness-sdk/server-sdk/) (Linux **8086**, authenticity only)                                               |
+| Liveness               | [Server](id-document-liveness-sdk/server-sdk/) (Linux **8084**, authenticity only)                                               |
 | Recognition + Liveness | [Mobile](recognition-and-liveness/mobile-sdk/) · [Server](recognition-and-liveness/server-sdk/) (Document Reader, port **8082**) |
 
 ## Use cases
@@ -130,7 +130,7 @@ See [Combining products](../../getting-started/choose-a-product.md#combining-pro
 * **Passport OCR / MRZ** — read travel documents on-device or on port **8082**
 * **ID card and license verification** — classify and extract fields for KYC
 * **Authenticity gate** — reject screen / print attacks before or with OCR
-* **Split architecture** — Document Liveness **8086** + OCR in another service
+* **Split architecture** — Document Liveness **8084** + OCR in another service
 
 ### Frequently Asked Questions
 

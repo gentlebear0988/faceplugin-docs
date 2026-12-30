@@ -15,4 +15,4 @@ There is no separate “OCR-only” public repository. Document Reader apps expo
 * **Result shape:** [Document result JSON](document-result-json.md)
 * **Install platforms:** [Recognition + Liveness](recognition-and-liveness/)
 
-For authenticity **without** OCR, use [Liveness](id-document-liveness-sdk/) on port **8086**.
+For authenticity **without** OCR, use [Liveness](id-document-liveness-sdk/) on port **8084**.

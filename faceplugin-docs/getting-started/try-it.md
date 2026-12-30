@@ -20,7 +20,7 @@ There is no need to build a UI first: check that the server is running, activate
 | ID Document Recognition | 8082         |
 | Face Recognition        | 8092         |
 | Face Liveness           | 8093         |
-| ID Document Liveness    | 8086         |
+| ID Document Liveness    | 8084         |
 
 ### 1. Check the Server and Get Your Machine Code (No License Needed)
 
@@ -84,7 +84,7 @@ curl -s -X POST http://127.0.0.1:8082/api/documentRecognition \
   -d "{\"images\":[{\"image\":\"$FRONT\",\"page_idx\":0}]}"
 ```
 
-Combined pipeline: `POST /api/documentProcess`. Dedicated Document Liveness product: port **8086**. [ID Document Recognition Linux SDK](../products/id-document-recognition-sdk/recognition-and-liveness/server-sdk/id-document-recognition-linux-sdk.md).
+Combined pipeline: `POST /api/documentProcess`. Dedicated Document Liveness product: port **8084**. [ID Document Recognition Linux SDK](../products/id-document-recognition-sdk/recognition-and-liveness/server-sdk/id-document-recognition-linux-sdk.md).
 {% endtab %}
 {% endtabs %}
 
@@ -180,7 +180,7 @@ On the Face Liveness API, a score of 0.5 or higher means the face is real.
 
 **Which ports do the Faceplugin server APIs use?**
 
-ID Document Recognition uses 8082, Face Recognition 8092, Face Liveness 8093 and ID Document Liveness 8086.
+ID Document Recognition uses 8082, Face Recognition 8092, Face Liveness 8093 and ID Document Liveness 8084.
 
 ### Related documentation
 

@@ -16,4 +16,4 @@ Public READMEs list OCR, MRZ, barcode, quality, crops, and authenticity / securi
 * **Mobile:** [Mobile SDK](mobile-sdk/)
 * **Server:** [Server SDK](server-sdk/) — Linux `faceplugin/document-reader`, Windows, Node
 
-Prefer authenticity **without** OCR? Use dedicated [Liveness](../id-document-liveness-sdk/) on port **8086**. For production eKYC, prefer Document Reader (this mode) over splitting OCR and Document Liveness unless you need an authenticity-only service — see [Deploy and host](../../../integration/deploy-and-host/architecture.md).
+Prefer authenticity **without** OCR? Use dedicated [Liveness](../id-document-liveness-sdk/) on port **8084**. For production eKYC, prefer Document Reader (this mode) over splitting OCR and Document Liveness unless you need an authenticity-only service — see [Deploy and host](../../../integration/deploy-and-host/architecture.md).

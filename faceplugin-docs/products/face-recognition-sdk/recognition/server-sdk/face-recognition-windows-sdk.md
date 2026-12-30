@@ -16,7 +16,7 @@ The release holds one archive, **`runtime.zip`**. Extract it into `lib\cpu\`.
 
 All processing stays on your machine. **No** biometric data is sent to Faceplugin cloud.
 
-Recognition and liveness do not ship as one server product. Run [Face Liveness Detection for Windows](../../liveness-detection-sdk/server-sdk/liveness-detection-windows-sdk.md) as its own service when you need anti-spoofing on the server.
+This server does not check liveness. Run [Face Liveness Detection for Windows](../../liveness-detection-sdk/server-sdk/liveness-detection-windows-sdk.md) as its own service when you need anti-spoofing on the server.
 
 ### Code <a href="#setup" id="setup"></a>
 
@@ -188,7 +188,7 @@ for face in result["faces"]:
         best = face["candidates"][0]
         print(f"{best['name']} at {best['similarity']:.2f}")
     else:
-        print(face["status"])          # no_match, or spoof when liveness is on
+        print(face["status"])          # no_match
 
 # 4. Or skip the gallery: keep templates yourself and compare them.
 with open("a.jpg", "rb") as fa, open("b.jpg", "rb") as fb:

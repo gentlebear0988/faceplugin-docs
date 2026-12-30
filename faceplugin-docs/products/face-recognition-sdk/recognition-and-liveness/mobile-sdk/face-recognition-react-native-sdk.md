@@ -123,7 +123,7 @@ The demo is the same five-tab app on every platform.
 
 Licenses are **offline**. The sample key is only for the demo app. Request a new license key for your own app.
 
-Default thresholds in Settings: identify **0.67**, liveness **0.5**, pose **40°**, eye-close **0.5**.
+Default thresholds in Settings: identify **0.80**, liveness **0.5**, pose **±20°**, eye-open **0.5**.
 
 [Request a License & Support](../../../../help/request-a-license-and-support.md).
 
@@ -218,7 +218,7 @@ export async function enroll(imagePath: string, name: string) {
 // 3. Identify on the live camera, 1:N against everyone you stored.
 export async function startIdentify(onMatch: (name: string, score: number) => void) {
   const people = await db.allPeople();
-  await startVideoWorker({ matchThreshold: 0.67 });
+  await startVideoWorker({ matchThreshold: 0.8 });
   await syncVideoWorkerDatabase(people.map(p => p.template));
 
   const off = subscribeVideoWorker(event => {
@@ -233,10 +233,10 @@ export async function startIdentify(onMatch: (name: string, score: number) => vo
 
 // 4. Or compare two templates yourself, 1:1.
 const score = await similarity(templateA, templateB);
-const samePerson = score >= 0.67;
+const samePerson = score >= 0.8;
 ```
 
-Thresholds are arguments, not settings the plugin reads: identify **0.67**, liveness **0.5**, pose **40°**, eye-close **0.5** are the demo's defaults, and you can tune each for your product.
+Thresholds are arguments, not settings the plugin reads: identify **0.80**, liveness **0.5**, pose **±20°**, eye-open **0.5** are the demo's defaults, and you can tune each for your product.
 
 ### APIs
 

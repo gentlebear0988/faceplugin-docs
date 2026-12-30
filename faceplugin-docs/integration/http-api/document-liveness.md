@@ -1,7 +1,7 @@
 ---
 description: >-
   Faceplugin ID Document Liveness HTTP API. POST /api/documentLiveness on port
-  8086. Authenticity only — OCR, MRZ, and barcode are off.
+  8084. Authenticity only — OCR, MRZ, and barcode are off.
 icon: stamp
 layout:
   width: default
@@ -29,7 +29,7 @@ layout:
 
 This API runs **document authenticity** (anti-spoofing) only. It does not return OCR fields, MRZ lines, or barcodes.
 
-It runs on Docker image `faceplugin/document-liveness` on port **8086**.
+It runs on Docker image `faceplugin/document-liveness` on port **8084**.
 
 Shared routes (including `GET /api/licenseStatus`): [Shared endpoints](shared.md).
 
@@ -40,7 +40,7 @@ Install and run: [ID Document Liveness Linux SDK](../../products/id-document-rec
 ### Try it
 
 ```bash
-curl -s -X POST http://127.0.0.1:8086/api/documentLiveness \
+curl -s -X POST http://127.0.0.1:8084/api/documentLiveness \
   -H 'Content-Type: application/json' \
   -d "{\"images\":[{\"image\":\"$(base64 -w0 id.jpg)\"}]}"
 ```

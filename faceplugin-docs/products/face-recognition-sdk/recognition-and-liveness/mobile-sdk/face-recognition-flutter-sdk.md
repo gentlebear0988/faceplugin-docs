@@ -119,7 +119,7 @@ The demo is the same five-tab app on every platform.
 
 Licenses are **offline**. Demo keys live in `example/lib/core/constants/license.dart`. Request a new license key for your own app.
 
-Default thresholds in the example Settings: identify **0.67**, liveness **0.5**, pose **40°**, eye-close **0.5**. You pass these as Dart parameters — change them for your product.
+Default thresholds in the example Settings: identify **0.80**, liveness **0.5**, pose **±20°**. You pass these as Dart parameters — change them for your product.
 
 [Request a License & Support](../../../../help/request-a-license-and-support.md).
 
@@ -196,8 +196,8 @@ Future<void> enroll(String imagePath, String name) async {
 // 3. Identify on the live camera, 1:N against everyone you stored.
 Future<void> startIdentify(void Function(String, double) onMatch) async {
   final people = await db.allPeople();
-  await startVideoWorker(const VideoWorkerConfig(matchThreshold: 0.67));
-  await syncVideoWorkerDatabase([for (final p in people) p.template], 0.67);
+  await startVideoWorker(const VideoWorkerConfig(matchThreshold: 0.80));
+  await syncVideoWorkerDatabase([for (final p in people) p.template], 0.80);
 
   // feed camera frames:
   // final result = await applyLiveFrame(bytes, rotateDegrees: 90, maxEdge: 640, feedWorker: true);
@@ -205,13 +205,13 @@ Future<void> startIdentify(void Function(String, double) onMatch) async {
 
 // 4. Or compare two templates yourself, 1:1.
 final score = await similarity(templateA, templateB);
-final samePerson = score >= 0.67;
+final samePerson = score >= 0.80;
 
 // 5. Always release the engine when the screen goes away.
 await stopVideoWorker();
 ```
 
-Thresholds are arguments, not settings the plugin reads: identify **0.67**, liveness **0.5**, pose **40°**, eye-close **0.5** are the example's defaults.
+Thresholds are arguments, not settings the plugin reads: identify **0.80**, liveness **0.5**, pose **±20°** are the example's defaults.
 
 ### APIs
 
@@ -301,7 +301,7 @@ There is no public standalone one. Use the 2D liveness built into Identify, or t
 
 **What is the default match threshold?**
 
-0.67 for Identify and 0.5 for liveness. Both are Dart parameters you can change.
+0.80 for Identify and 0.5 for liveness. `startVideoWorker` itself defaults to **0.67** when you pass no threshold. Both are Dart parameters you can change.
 
 **Are the screenshots Flutter-specific?**
 

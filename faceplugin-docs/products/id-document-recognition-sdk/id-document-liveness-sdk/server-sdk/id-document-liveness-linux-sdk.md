@@ -2,7 +2,7 @@
 description: >-
   Faceplugin ID Document Liveness Linux SDK. On-premise document anti-spoofing
   HTTP API. Docker image faceplugin/document-liveness, POST
-  /api/documentLiveness on port 8086.
+  /api/documentLiveness on port 8084.
 icon: linux
 ---
 
@@ -22,14 +22,14 @@ Sizing: [Hosting requirements](../../../../integration/deploy-and-host/hosting-r
 sudo docker pull faceplugin/document-liveness:latest
 sudo docker run -d --name faceplugin-document-liveness \
   --shm-size=2gb \
-  -p 8086:8086 \
+  -p 8084:8084 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/document-liveness:latest
 ```
 
 `--shm-size=2gb` is required.
 
-2. Health (no license): `curl -s http://127.0.0.1:8086/api/health`
+2. Health (no license): `curl -s http://127.0.0.1:8084/api/health`
 3. Get machine code: `GET /api/machinecode`
 4. Contact us for license key, then `POST /api/activate`
 
@@ -44,7 +44,7 @@ For example:
 ```bash
 sudo docker run -d --name faceplugin-document-liveness-2 \
   --shm-size=2gb \
-  -p 8087:8086 \
+  -p 8184:8084 \
   -v /etc/machine-id:/etc/machine-id:ro \
   faceplugin/document-liveness:latest
 ```
@@ -80,7 +80,7 @@ python3 app.py
 
 On Docker Desktop omit the `/etc/machine-id` volume for Hub and Compose runs.
 
-Default port **8086**. Gradio demo on **9006** (host only).
+Default port **8084**. Gradio demo on **9084** (host only).
 
 Need OCR as well? Use [ID Document Recognition Linux SDK](../../recognition-and-liveness/server-sdk/id-document-recognition-linux-sdk.md).
 
@@ -112,17 +112,17 @@ print(sdk.document_liveness([{"image": base64_front}, {"image": base64_back, "pa
 ### Try it
 
 ```bash
-curl -s http://127.0.0.1:8086/api/health
+curl -s http://127.0.0.1:8084/api/health
 IMG=$(base64 -w0 id-front.jpg)
 
-curl -s -X POST http://127.0.0.1:8086/api/documentLiveness \
+curl -s -X POST http://127.0.0.1:8084/api/documentLiveness \
   -H 'Content-Type: application/json' \
   -d "{\"images\":[{\"image\":\"$IMG\",\"page_idx\":0}]}"
 ```
 
-**Postman:** import `postman/DocumentLiveness-API.postman_collection.json` from the repo. Base URL `http://127.0.0.1:8086`.
+**Postman:** import `postman/DocumentLiveness-API.postman_collection.json` from the repo. Base URL `http://127.0.0.1:8084`.
 
-**Gradio (host only):** port **9006**. There is **no** `documentRecognition` / `documentProcess` on this product — authenticity only. Security keys: [Document security check fields](../../document-security-check-fields.md).
+**Gradio (host only):** port **9084**. There is **no** `documentRecognition` / `documentProcess` on this product — authenticity only. Security keys: [Document security check fields](../../document-security-check-fields.md).
 
 [Request a License & Support](../../../../help/request-a-license-and-support.md) · [Contact us](../../../../help/contact-us.md)
 
@@ -130,7 +130,7 @@ curl -s -X POST http://127.0.0.1:8086/api/documentLiveness \
 
 **What is the document anti-spoofing API?**
 
-`POST /api/documentLiveness` on port 8086, served by the `faceplugin/document-liveness` Docker image. It checks authenticity only, with no OCR.
+`POST /api/documentLiveness` on port 8084, served by the `faceplugin/document-liveness` Docker image. It checks authenticity only, with no OCR.
 
 **Can I get passport OCR as well?**
 
@@ -142,7 +142,7 @@ A JSON body with an `images` array. Each item has a base64 `image` and a `page_i
 
 **Can I run several containers with one license?**
 
-Yes, on the same Linux host. Mount `/etc/machine-id` into each container and give each a unique name and host port, for example 8087.
+Yes, on the same Linux host. Mount `/etc/machine-id` into each container and give each a unique name and host port, for example 8184.
 
 **Does it send document images to the cloud?**
 

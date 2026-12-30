@@ -12,7 +12,7 @@ Fully on-premise **Face Recognition API for Docker and native Linux**. Image: `f
 
 All processing stays on your server. **No** biometric data is sent to Faceplugin cloud.
 
-Recognition and liveness do not ship as one server product. Run [Face Liveness Detection](../../liveness-detection-sdk/server-sdk/) as its own service when you need anti-spoofing on the server. On mobile, [Recognition + Liveness](../../recognition-and-liveness/mobile-sdk/) runs both in one SDK.
+This server does not check liveness. Run [Face Liveness Detection](../../liveness-detection-sdk/server-sdk/) as its own service when you need anti-spoofing on the server. On mobile, [Recognition + Liveness](../../recognition-and-liveness/mobile-sdk/) runs both in one SDK.
 
 ### Code <a href="#setup" id="setup"></a>
 
@@ -33,10 +33,13 @@ sudo docker run -d --name faceplugin-face-recognition \
   --shm-size=2gb \
   -p 8092:8092 \
   -v /etc/machine-id:/etc/machine-id:ro \
+  -v faceplugin-face-data:/root/facesdk/data \
   faceplugin/face-recognition:latest
 ```
 
-The runtime is inside the image, so there is nothing to download. On Docker Desktop (macOS/Windows) omit the `/etc/machine-id` volume.
+The runtime is inside the image, so there is nothing to download. The `faceplugin-face-data` volume keeps your 1:N gallery when the container is recreated.
+
+**`--shm-size=2gb` and the `/etc/machine-id` mount are mandatory.** The container checks both at start-up and exits if either is missing. It needs a **Linux host** or a Linux VM. Leaving the mount out on Docker Desktop (macOS/Windows) does not work.
 {% endstep %}
 
 {% step %}
@@ -79,12 +82,15 @@ On Linux, mount `/etc/machine-id` into each container so they share one machine 
 ```bash
 sudo docker run -d --name faceplugin-face-recognition-2 \
   --shm-size=2gb \
-  -p 8093:8092 \
+  -p 8192:8092 \
   -v /etc/machine-id:/etc/machine-id:ro \
+  -v faceplugin-face-data-2:/root/facesdk/data \
   faceplugin/face-recognition:latest
 ```
 
-Activate each container with the same license key (`POST /api/activate` on each host port). On Docker Desktop (macOS/Windows), omit the volume; each container may then need its own license.
+Activate each container with the same license key (`POST /api/activate` on each host port). Give each container its **own** data volume: the gallery is cached in memory, so containers cannot share one.
+
+Pick a host port that no other Faceplugin server uses. 8093 to 8095 are defaults of other products.
 
 ### Other ways to run
 
@@ -98,7 +104,9 @@ cd FaceRecognition-Docker
 Download **`runtime.zip`** from the [GitHub release](https://github.com/Faceplugin-ltd/FaceRecognition-Docker/releases/tag/latest) and put the files **directly** in `lib/cpu/`, then:
 
 ```bash
-# macOS/Windows Docker Desktop: remove the /etc/machine-id volume from docker-compose.yml first
+# Create license.txt first, or Docker makes a folder with that name and activation fails
+touch license.txt
+# Add this volume to docker-compose.yml to keep the gallery: ./data:/root/facesdk/data
 sudo docker compose up --build -d
 sudo docker compose logs -f
 ```
@@ -175,16 +183,18 @@ curl -s -X POST http://127.0.0.1:8092/api/v1/persons -F "image=@anna.jpg" -F "na
 curl -s -X POST http://127.0.0.1:8092/api/v1/identify -F "image=@probe.jpg" -F "top_k=5"
 ```
 
+The default identify threshold is **0.81**. Change it with `PATCH /api/v1/settings`, or send `threshold` with one request.
+
 Enrollment rejects a duplicate face by default (code `-7`), and `check_quality=true` additionally rejects a low-quality face (code `-8`).
 
 ### Security
 
-The API listens on **127.0.0.1** by default and sends no CORS headers, so out of the box it is reachable only from the machine it runs on.
+A native `python3 app.py` listens on **127.0.0.1** and sends no CORS headers, so it is reachable only from the machine it runs on. The **Docker image** listens on every interface, and `-p 8092:8092` publishes it on your network. Use `-p 127.0.0.1:8092:8092` to keep it local.
 
 | Variable | Purpose |
 | -------- | ------- |
 | `PORT` / `FACESDK_PORT` | Listen port (default **8092**). |
-| `FACESDK_BIND_HOST` | Listen address (default `127.0.0.1`, this machine only). |
+| `FACESDK_BIND_HOST` | Listen address (default `127.0.0.1`; `0.0.0.0` in the Docker image). |
 | `FACESDK_CORS_ORIGINS` | Comma-separated browser origins allowed to call the API (`*` for any). Default: none, server-to-server only. |
 | `FACESDK_MAX_UPLOAD_MB` | Largest request body in MB (default 20). |
 | `FACESDK_IMPORT_ROOT` | Folder that `POST /api/v1/persons/import` may read. Off when unset. |
@@ -237,7 +247,7 @@ for face in result["faces"]:
         best = face["candidates"][0]
         print(f"{best['name']} at {best['similarity']:.2f}")
     else:
-        print(face["status"])          # no_match, or spoof when liveness is on
+        print(face["status"])          # no_match
 
 # 4. Or skip the gallery: keep templates yourself and compare them.
 with open("a.jpg", "rb") as fa, open("b.jpg", "rb") as fb:

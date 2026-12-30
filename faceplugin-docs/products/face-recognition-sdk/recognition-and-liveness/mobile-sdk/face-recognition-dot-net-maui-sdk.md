@@ -146,7 +146,7 @@ public static partial Task<double> SimilarityAsync(string feature1B64, string fe
 public static partial Task<double[]> SimilarityManyAsync(string probeB64, IReadOnlyList<string> galleryB64);
 ```
 
-| **Return value** | A similarity score. The demo Identify threshold is **0.67** |
+| **Return value** | A similarity score. The demo Identify threshold is **0.80** |
 | ---------------- | ----------------------------------------------------------- |
 
 #### <mark style="color:orange;">CropFaceAsync:</mark> This API returns the cropped face for enrollment
@@ -158,8 +158,8 @@ public static partial Task<byte[]?> CropFaceAsync(byte[] jpeg, FaceBox box);
 #### <mark style="color:orange;">VideoWorker:</mark> These APIs run live 1:N identify
 
 ```csharp
-await FaceSdk.StartVideoWorkerAsync(0.67f);
-await FaceSdk.SyncDatabaseAsync(features, 0.67f);
+await FaceSdk.StartVideoWorkerAsync(0.80f);
+await FaceSdk.SyncDatabaseAsync(features, 0.80f);
 await FaceSdk.AddFrameAsync(jpeg);
 var evt = await FaceSdk.PollEventAsync();
 await FaceSdk.StopVideoWorkerAsync();
@@ -197,7 +197,7 @@ Yes. Once activated with a key bound to your application id, everything runs on 
 
 **What is the default match threshold?**
 
-0.67 for Identify, with a 0.5 liveness threshold, the same defaults as the native apps.
+0.80 for Identify, with a 0.5 liveness threshold, the same defaults as the native apps.
 
 ### Related documentation
 

@@ -40,6 +40,8 @@ Process methods typically return JSON strings (or typed objects). Serialize nati
 |    -10 | Not found                                                       |
 |    -19 | Unhandled server error                                          |
 
+On the face servers, a missing license or one without the needed feature also returns **-1**. Recognition + Active Liveness (**8094**) returns **-3** with HTTP 403 instead. The Face Recognition gallery adds codes -2 to -8: see [Gallery error codes](../../integration/http-api/face-recognition.md#gallery-error-codes).
+
 Process routes often **skip** the envelope and return engine JSON instead.
 
 ### Face Liveness server threshold

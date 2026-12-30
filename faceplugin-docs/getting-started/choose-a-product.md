@@ -45,12 +45,10 @@ Overview: [Document capabilities](../products/id-document-recognition-sdk/capabi
 
 ### Face Recognition SDK
 
-The **Face Recognition SDK** detects faces, reads face attributes, extracts face templates and performs **1:1 face matching**.
+The **Face Recognition SDK** detects faces, reads face attributes, extracts face templates and performs **1:1 face matching** and **1:N identification**.
 
-* **Mobile SDKs** also support **live 1:N face identification** (Identify, powered by VideoWorker) with a local person database.
-* **Server APIs** currently work on still images and provide detection, quality, feature extraction, matching and similarity. There is no gallery-based 1:N endpoint on the server yet.
-
-The **Face Recognition SDK** detects faces, reads face attributes, extracts face templates and performs **1:1 face matching**.
+* **Mobile SDKs** support **live 1:N face identification** (Identify, powered by VideoWorker) with a local person database.
+* **Server APIs** work on still images and provide detection, quality, feature extraction, 1:1 matching, similarity and **1:N identification** against a local gallery (`POST /api/identify`).
 
 Capability overview: [Face SDK capabilities](../products/face-recognition-sdk/capabilities.md).
 
@@ -71,7 +69,7 @@ Capability overview: [Face SDK capabilities](../products/face-recognition-sdk/ca
 The **Face Liveness Detection SDK** is a standalone **presentation attack detection (PAD)** engine that stops photo, screen and other spoofing attempts.
 
 * **Mobile SDKs** offer two modes. **Passive** scores a single camera frame with nothing asked of the user. **Active** first scores the face for spoofing (an anti-spoofing gate), then asks a face that clears the gate for a short shuffled sequence of challenges — blink, smile, turn left/right, look up/down, move closer — and returns the gate score together with every challenge outcome.
-* **Server SDKs** are **passive only**: they return a liveness score for a single RGB JPEG image. There is no active liveness over HTTP.
+* **Server SDKs** are **passive only**: they return a liveness score for a single RGB JPEG image. For active liveness on a server, see [Recognition + Active Liveness server](../products/face-recognition-sdk/recognition-and-liveness/README.md#on-the-server) on port **8094**.
 
 The **Face Liveness Detection SDK** is a standalone **presentation attack detection (PAD)** engine that stops photo, screen and other spoofing attempts.
 
@@ -101,7 +99,7 @@ The **ID Document Liveness SDK** checks **document authenticity and detects docu
 
 | Platform       | Clone                                                                                                            | Image                          | Port                        |
 | -------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------ | --------------------------- |
-| Linux / Docker | [ID-Document-Liveness-Detection-Docker](https://github.com/Faceplugin-ltd/ID-Document-Liveness-Detection-Docker) | `faceplugin/document-liveness` | API **8086**, demo **9006** |
+| Linux / Docker | [ID-Document-Liveness-Detection-Docker](https://github.com/Faceplugin-ltd/ID-Document-Liveness-Detection-Docker) | `faceplugin/document-liveness` | API **8084**, demo **9084** |
 
 ### Combining SDKs for eKYC Identity Verification
 
@@ -122,11 +120,11 @@ Use the ID Document Recognition SDK. It reads passports, national ID cards and d
 
 **Can I run face recognition and face liveness detection in one server?**
 
-On a phone, yes: the Recognition + Liveness mobile SDK does both on the device. On a server, run Face Recognition on **8092** and Face Liveness on **8093** as two services. You can also run them as two separate services on ports 8092 and 8093.
+On a phone, yes: the Recognition + Liveness mobile SDK does both on the device. On a server, run Face Recognition on **8092** and Face Liveness on **8093** as two services. For active liveness and 1:1 matching in one server, use [Recognition + Active Liveness server](../products/face-recognition-sdk/recognition-and-liveness/README.md#on-the-server) on port **8094**.
 
 **Does the Face Recognition server API support 1:N identification?**
 
-Not yet. The server APIs work on still images (detection, quality, feature extraction, match and similarity) and have no gallery-based 1:N endpoint. Live 1:N identification is available in the mobile SDKs.
+Yes. Enroll people with `POST /api/persons`, then search the local gallery with `POST /api/identify` on port 8092. It works on Linux/Docker and Windows. Live camera 1:N identification is available in the mobile SDKs.
 
 **Does Faceplugin offer a complete eKYC app?**
 
@@ -134,7 +132,7 @@ No. Faceplugin provides the building blocks: you combine the ID Document, Face L
 
 **What default ports do the Faceplugin server SDKs use?**
 
-ID Document Recognition uses 8082, Face Recognition uses 8092, Face Liveness uses 8093 and ID Document Liveness uses 8086. Demo apps run on 9082, 9092, 9093 and 9006 respectively.
+ID Document Recognition uses 8082, Face Recognition uses 8092, Face Liveness uses 8093, Recognition + Active Liveness uses 8094 and ID Document Liveness uses 8084. The Gradio demos run on 9082 (documents), 9092 (face recognition), 9093 (face liveness) and 9084 (document liveness).
 
 ### Related documentation
 

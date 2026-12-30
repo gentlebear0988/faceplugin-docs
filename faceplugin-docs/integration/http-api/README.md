@@ -37,18 +37,19 @@ Mobile SDKs use the same ideas (activate, process, JSON results). They do **not*
 http://{host}:{port}
 ```
 
-Paths do **not** include `/v1`.
+Every server answers at `/api/…`. Face Recognition (**8092**) and Recognition + Active Liveness (**8094**) also answer under `/api/v1/…`.
 
 | Product                 | Default port | What it does                             |
 | ----------------------- | -----------: | ---------------------------------------- |
 | ID Document Recognition |         8082 | OCR, MRZ, barcode, optional authenticity |
 | Face Recognition        |         8092 | Detect, quality, template, 1:1 match, 1:N identify |
 | Face Liveness           |         8093 | Score one face image for spoofing        |
-| ID Document Liveness    |         8086 | Document authenticity only               |
+| Recognition + Active Liveness | 8094 (HTTPS) | 1:1 match, passive liveness, active liveness from video |
+| ID Document Liveness    |         8084 | Document authenticity only               |
 
 **MRZ** means the machine-readable zone on a passport. **OCR** means reading printed text from the image.
 
-These Flask apps allow CORS from any origin (`*`). Do not treat CORS as access control. See [Production deployment](../deploy-and-host/production-deployment.md).
+Face Recognition (**8092**) sends no CORS headers unless you set `FACESDK_CORS_ORIGINS`. The other servers allow any origin (`*`). None of the servers has built-in authentication, so do not treat CORS as access control. See [Production deployment](../deploy-and-host/production-deployment.md).
 
 ### Two response shapes
 
@@ -72,7 +73,7 @@ These routes use an envelope: `GET /api/health`, `/api/machinecode`, `/api/backe
 
 #### Engine JSON (process routes)
 
-Process routes do **not** use an envelope. They return the engine JSON as the HTTP body.
+Most process routes do **not** use an envelope. The Face Recognition gallery routes (`/api/identify`, `/api/persons`, `/api/settings` and similar) are the exception and do use it. They return the engine JSON as the HTTP body.
 
 Examples: `POST /api/detect`, `/api/liveness`, `/api/documentProcess`, `/api/documentRecognition`, `/api/documentLiveness`.
 
@@ -98,7 +99,6 @@ A **template** is a face feature vector you can store and compare later.
 
 | Name you might expect           | Shipping apps                                             |
 | ------------------------------- | --------------------------------------------------------- |
-| `POST /api/identify`            | **Not** in Face Recognition Linux / Windows               |
 | `POST /api/documentDetect`      | **Not** in Document Reader Linux / Windows                |
 | `POST /api/documentRecognize`   | **Not** — use `documentRecognition` or `documentProcess`  |
 | `POST /api/verify` / `/api/idv` | **No** all-in-one Face Verification or IDV HTTP app       |

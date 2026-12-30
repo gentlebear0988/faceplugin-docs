@@ -22,7 +22,7 @@ A library that detects faces, extracts a template (embedding), and compares temp
 
 ### Is there a Face Recognition API?
 
-Yes. Linux Docker and Windows expose an HTTP API on port **8092** (`/api/detect`, `/api/match`, `/api/similarity`). The separate Face Liveness service exposes `/api/liveness` on its own port, **8093**. Full reference: [Face Recognition HTTP API](../../integration/http-api/face-recognition.md). Overview: [HTTP API](../../integration/http-api/).
+Yes. Linux Docker and Windows expose an HTTP API on port **8092** (`/api/detect`, `/api/match`, `/api/similarity`, and 1:N search with `/api/identify`). The separate Face Liveness service exposes `/api/liveness` on its own port, **8093**. Full reference: [Face Recognition HTTP API](../../integration/http-api/face-recognition.md). Overview: [HTTP API](../../integration/http-api/).
 
 ### What is passive liveness detection?
 
@@ -74,7 +74,7 @@ Sample keys are bound to the **demo** application id / bundle id on the platform
 
 ### Match and liveness thresholds
 
-Mobile Identify default match **0.67**. Face Liveness server: score **≥ 0.5** → Real / pass; that verdict threshold is hard-coded in the native engine and is not configurable over HTTP, so apply your own cut-off to the returned `score` if you need a stricter one. Change the mobile defaults only if Faceplugin support gives you different recommended thresholds for your license.
+Mobile Identify default match **0.80**; server 1:N gallery **0.81**. Face Liveness server: score **≥ 0.5** → Real / pass; that verdict threshold is hard-coded in the native engine and is not configurable over HTTP, so apply your own cut-off to the returned `score` if you need a stricter one. Change the mobile defaults only if Faceplugin support gives you different recommended thresholds for your license.
 
 ### How large is the Android SDK?
 

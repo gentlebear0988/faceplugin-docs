@@ -34,7 +34,7 @@ Call these first. Confirm the process is up. Copy the machine code. Then activat
 
 A **machine code** is a string that identifies the server or container for licensing.
 
-Process routes (`/api/detect`, `/api/liveness`, `/api/documentProcess`, and so on) are on the product API pages. Those POSTs return **raw engine JSON**. They do not use the envelope below.
+Process routes (`/api/detect`, `/api/liveness`, `/api/documentProcess`, and so on) are on the product API pages. Most of those POSTs return **raw engine JSON** instead of the envelope below. The Face Recognition gallery routes use the envelope.
 
 ### `GET /api/health`
 
@@ -98,7 +98,7 @@ Field `license` as text, or a license file part named `license`.
 |                  |                                                                                                                                               |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Input**        | License key or file                                                                                                                           |
-| **Return value** | Envelope. Success: `code` 0, `"Successfully activated"`, `data.activated` true. Failure: `code` -1, `"Invalid license"` or `"Empty license"`. |
+| **Return value** | Envelope. Success: `code` 0, `data.activated` true. `message` is `"Successfully activated"`, or `"Activated"` on ports 8092 and 8094, so check `code` rather than the text. Failure: `code` -1, `"Invalid license"` or `"Empty license"`. |
 
 ### `GET /api/licenseStatus`
 

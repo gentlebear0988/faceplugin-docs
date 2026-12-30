@@ -33,7 +33,7 @@ The algorithm is evaluated on **NIST FRVT** (as stated across Faceplugin Face Re
 | Mode             | Where             | How                                                                                                 |
 | ---------------- | ----------------- | --------------------------------------------------------------------------------------------------- |
 | **1:1**          | Mobile and server | Extract two templates → `similarity` / `POST /api/similarity`, or `POST /api/match` with two images |
-| **1:N Identify** | Mobile and server | Mobile: VideoWorker over the templates you store. Server: `POST /api/v1/identify` over the local gallery (demo default match threshold **0.67**) |
+| **1:N Identify** | Mobile and server | Mobile: VideoWorker over the templates you store. Server: `POST /api/v1/identify` over the local gallery (default match threshold **0.81**) |
 
 On **Windows / Docker**, the HTTP API covers still-image **detect / quality / feature / match / similarity**, plus a local gallery with **`POST /api/v1/identify`** and `/api/v1/persons`. You can still store templates yourself and call similarity instead.
 
@@ -62,7 +62,7 @@ Routes also answer under `/api/v1`. Image: `faceplugin/face-recognition:latest`.
 Standalone presentation-attack detection in two modes:
 
 * **Passive** — the engine scores a single camera frame or JPEG **without** asking the user to do anything. Available on mobile and on the server.
-* **Active** — mobile only. The face is scored for spoofing first, as an anti-spoofing gate; only a face that clears the gate is asked for a short shuffled sequence of challenges (blink, smile, turn left/right, look up/down, move closer). The result object reports the gate score and every challenge outcome.
+* **Active** — mobile only in this product (for a server, see [Recognition + Active Liveness server](recognition-and-liveness/README.md#on-the-server)). The face is scored for spoofing first, as an anti-spoofing gate; only a face that clears the gate is asked for a short shuffled sequence of challenges (blink, smile, turn left/right, look up/down, move closer). The result object reports the gate score and every challenge outcome.
 
 The server SDKs (Windows, Linux/Docker) are **passive only** — there is no active liveness over HTTP.
 
@@ -123,11 +123,11 @@ Yes. After license activation, face detection and matching run entirely on your 
 
 **Is there a face recognition API?**
 
-Yes. The Face Recognition server exposes an HTTP REST API on port 8092, with endpoints for detection, quality, feature extraction, match and similarity.
+Yes. The Face Recognition server exposes an HTTP REST API on port 8092, with endpoints for detection, quality, feature extraction, match, similarity and 1:N identify.
 
 **Is there a server-side 1:N face gallery?**
 
-No. Store face templates in your own database and compare them with `/api/similarity`.
+Yes. Enroll people with `POST /api/persons` and search them with `POST /api/identify`. The gallery stays on your own server. You can also store templates in your own database and compare them with `/api/similarity`.
 
 **What is the difference between Identify's 2D liveness and the standalone Liveness SDK?**
 

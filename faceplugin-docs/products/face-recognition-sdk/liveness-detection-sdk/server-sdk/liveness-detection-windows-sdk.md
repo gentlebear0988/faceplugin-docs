@@ -98,7 +98,7 @@ Control routes return the Flask **envelope**. `POST /api/liveness` passes the en
 
 `pass` is `score >= 0.5`, and `result` is `"Real"` or `"Spoof"`. That cut-off is fixed in native code and is **not** configurable over HTTP — apply your own to `score` if you need a different one.
 
-Failures come back the same way: no face gives `code` **2** with `message` `"NO_FACE"`, another engine error gives **-19**, a missing or empty `image` gives **-19** with `"Image not suitable"`, and a key without liveness gives **8** with a `licenseError`.
+Failures come back the same way: no face gives `code` **2** with `message` `"NO_FACE"`, another engine error gives **-19**, a missing or empty `image` gives **-19** with `"Image not suitable"`, and a missing license or a key without liveness gives **-1** with `"Invalid license"`.
 
 Python:
 

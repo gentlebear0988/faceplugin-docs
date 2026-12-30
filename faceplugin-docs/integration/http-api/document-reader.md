@@ -93,7 +93,7 @@ result = sdk.document_recognition(
 
 Authenticity / security only. OCR / MRZ / barcode / image quality are **always off**. Scan options from the [keep-list](#scan-options) are honoured; the old `response` flag block is ignored.
 
-Use the same image body as `documentRecognition`. The dedicated Document Liveness product on port **8086** uses this same path. On Document Reader (**8082**) it is authenticity-only against the recognition engine.
+Use the same image body as `documentRecognition`. The dedicated Document Liveness product on port **8084** uses this same path. On Document Reader (**8082**) it is authenticity-only against the recognition engine.
 
 |                  |                                                                                           |
 | ---------------- | ----------------------------------------------------------------------------------------- |

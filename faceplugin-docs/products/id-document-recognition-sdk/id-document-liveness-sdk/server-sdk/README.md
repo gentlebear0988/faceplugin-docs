@@ -1,7 +1,7 @@
 ---
 description: >-
   Faceplugin ID Document Liveness Server SDK. On-premise document anti-spoofing
-  HTTP API for Linux Docker on port 8086. POST /api/documentLiveness. No OCR.
+  HTTP API for Linux Docker on port 8084. POST /api/documentLiveness. No OCR.
 icon: server
 ---
 
@@ -9,13 +9,13 @@ icon: server
 
 Document authenticity only (screen replay, print, substitution). Optical character recognition (OCR), MRZ, and barcodes are **off**.
 
-Typical call order: `GET /api/machinecode` → send machine code → `POST /api/activate` → `POST /api/documentLiveness`. Default port **8086**.
+Typical call order: `GET /api/machinecode` → send machine code → `POST /api/activate` → `POST /api/documentLiveness`. Default port **8084**.
 
 For **fields plus authenticity** in one engine, use [ID Document Recognition Server SDK](../../recognition-and-liveness/server-sdk/) with a Liveness-capable license.
 
 There is no public mobile SDK for this product.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td><strong>Linux SDK</strong></td><td>Docker image faceplugin/document-liveness. HTTP API on port 8086.</td><td><a href="../../../../.gitbook/assets/linux-docker.png">linux-docker.png</a></td><td><a href="id-document-liveness-linux-sdk.md">id-document-liveness-linux-sdk.md</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td><strong>Linux SDK</strong></td><td>Docker image faceplugin/document-liveness. HTTP API on port 8084.</td><td><a href="../../../../.gitbook/assets/linux-docker.png">linux-docker.png</a></td><td><a href="id-document-liveness-linux-sdk.md">id-document-liveness-linux-sdk.md</a></td></tr></tbody></table>
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,7 @@ flowchart LR
 
 **What is the ID document liveness API?**
 
-`POST /api/documentLiveness` on port 8086, called after `POST /api/activate`. It checks whether a document image shows a genuine physical ID.
+`POST /api/documentLiveness` on port 8084, called after `POST /api/activate`. It checks whether a document image shows a genuine physical ID.
 
 **Does the document liveness server read the MRZ or do OCR?**
 

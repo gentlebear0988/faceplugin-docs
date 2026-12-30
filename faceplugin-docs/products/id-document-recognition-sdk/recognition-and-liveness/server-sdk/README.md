@@ -38,7 +38,7 @@ Yes. On port 8082 it offers `POST /api/documentRecognition`, `/api/documentLiven
 
 **Can I get passport OCR without authenticity checks?**
 
-Yes. Use `documentRecognition`. Authenticity-only checks are a separate product, [ID Document Liveness](../../id-document-liveness-sdk/) on port **8086**.
+Yes. Use `documentRecognition`. Authenticity-only checks are a separate product, [ID Document Liveness](../../id-document-liveness-sdk/) on port **8084**.
 
 **Which platforms does the server SDK support?**
 

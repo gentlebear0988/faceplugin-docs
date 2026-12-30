@@ -2,7 +2,7 @@
 description: >-
   Faceplugin ID Document Liveness SDK. On-premise document anti-spoofing HTTP
   API for Linux and Docker. Screen, print, and substitution attacks. No OCR.
-  Port 8086.
+  Port 8084.
 icon: stamp
 ---
 
@@ -14,7 +14,7 @@ icon: stamp
 
 This product does **not** read fields. OCR, MRZ (machine-readable zone), and barcodes are turned off. For **passport OCR plus authenticity** in one engine, use [ID Document Recognition](../) with a Liveness-capable license. This is **not** face anti-spoofing — use [Face Liveness Detection](../../face-recognition-sdk/liveness-detection-sdk/) for selfies.
 
-Today the public **SDK** is **Linux / Docker** (HTTP port **8086**). There is no public mobile SDK.
+Today the public **SDK** is **Linux / Docker** (HTTP port **8084**). There is no public mobile SDK.
 
 ```mermaid
 flowchart LR
@@ -36,11 +36,11 @@ flowchart LR
 
 ### Platforms
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td><strong>Server SDK</strong></td><td>Linux / Docker authenticity-only HTTP API on port 8086.</td><td><a href="server-sdk/">server-sdk</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td></td><td><strong>Server SDK</strong></td><td>Linux / Docker authenticity-only HTTP API on port 8084.</td><td><a href="server-sdk/">server-sdk</a></td></tr></tbody></table>
 
 ### Use Cases
 
-* **KYC authenticity gate:** reject screen replays and printouts before you run OCR (`POST /api/documentLiveness`, port 8086).
+* **KYC authenticity gate:** reject screen replays and printouts before you run OCR (`POST /api/documentLiveness`, port 8084).
 * **Split architecture:** run authenticity checks on Linux while OCR runs in a separate service.
 * **Fraud prevention:** confirm a physical ID is present without reading any personal fields.
 
@@ -56,7 +56,7 @@ No. OCR, MRZ and barcode reading are turned off. Use ID Document Recognition for
 
 **How do I call the document liveness API?**
 
-Call `POST /api/documentLiveness` on port 8086 after activating with `POST /api/activate`. See [Linux SDK](server-sdk/id-document-liveness-linux-sdk.md).
+Call `POST /api/documentLiveness` on port 8084 after activating with `POST /api/activate`. See [Linux SDK](server-sdk/id-document-liveness-linux-sdk.md).
 
 **Is this the same as face liveness detection?**
 

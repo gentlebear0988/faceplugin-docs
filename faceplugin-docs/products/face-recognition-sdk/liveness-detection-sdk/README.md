@@ -19,7 +19,7 @@ The SDK runs liveness **two ways**, and the mobile demo apps ship both:
 * **Passive** — the engine scores a single frame. Nothing is asked of the user.
 * **Active** — the face is scored for spoofing **first**, and only a face that clears that gate is asked for a short, shuffled sequence of actions (blink, smile, turn your head). A recorded video cannot answer a sequence it has never seen, so the two together are the stronger check against replay.
 
-Active liveness is **mobile only**. The Windows and Linux server SDKs score one JPEG and are **passive only** — there is no challenge sequence over HTTP.
+In this product, active liveness is **mobile only**; for a server, see [Recognition + Active Liveness server](../recognition-and-liveness/README.md#on-the-server). The Windows and Linux Face Liveness servers score one JPEG and are **passive only** — there is no challenge sequence over HTTP.
 
 {% hint style="info" %}
 Active liveness used to live in separate `Active-Liveness-Detection-*` demos on GitHub. It is now part of this product, built into every mobile SDK below. The passive 2D liveness inside Face Recognition Identify is still a different thing — see [Recognition + Liveness](../recognition-and-liveness/).

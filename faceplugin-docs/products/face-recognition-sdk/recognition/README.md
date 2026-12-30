@@ -17,4 +17,4 @@ Each server product has one runtime, **`runtime.zip`**, and one Docker tag, `fac
 
 Mobile face recognition apps include **2D liveness on Identify** — they live under [Recognition + Liveness](../recognition-and-liveness/), not here.
 
-For standalone anti-spoofing on the server, see [Liveness](../liveness-detection-sdk/). There is no combined recognition + liveness server product; run the two services side by side instead.
+For standalone anti-spoofing on the server, see [Liveness](../liveness-detection-sdk/). Run the two services side by side, or use [Recognition + Active Liveness server](../recognition-and-liveness/README.md#on-the-server) on port 8094 for active liveness.

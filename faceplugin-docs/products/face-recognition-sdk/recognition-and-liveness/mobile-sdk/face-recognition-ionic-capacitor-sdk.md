@@ -109,7 +109,7 @@ The demo is the same five-tab app on every platform.
 
 Licenses are **offline**. The sample key is only for the demo app. Request a new license key for your own app. [Request a License & Support](../../../../help/request-a-license-and-support.md).
 
-Default thresholds in Settings: identify **0.67**, liveness **0.5**, pose **40°**, eye-close **0.5**.
+Default thresholds in Settings: identify **0.80**, liveness **0.5**, pose **±20°**.
 
 ### Integrate into your own app
 
@@ -192,7 +192,7 @@ export async function enroll(uri: string, name: string) {
 // 3. Live 1:N with the session helper.
 export async function startIdentify(people: Person[]) {
   const session = new IdentifySession({
-    settings: { frontCamera: true, matchThreshold: 0.67, livenessThreshold: 0.5 },
+    settings: { frontCamera: true, matchThreshold: 0.8, livenessThreshold: 0.5 },
     featureTemplates: people.map(p => p.template),
     onTracking: (boxes, frame) => drawOverlay(boxes, frame, session.overlayMirror),
     onMatch: (personIndex, score) => show(people[personIndex].name, score),
@@ -294,7 +294,7 @@ Use Capacitor for new Ionic apps. The Cordova version is a separate plugin for e
 
 **What is the default match threshold?**
 
-0.67 for Identify and 0.5 for liveness.
+0.80 for Identify and 0.5 for liveness. `startVideoWorker` itself defaults to **0.67** when you pass no threshold.
 
 ### Related documentation
 

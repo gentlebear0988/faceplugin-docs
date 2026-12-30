@@ -249,7 +249,7 @@ let faces = frame.detect(options)
 
 | **Input**        | Two template blobs from `extractFeatureFromImage`.                                       |
 | ---------------- | ---------------------------------------------------------------------------------------- |
-| **Return value** | Similarity **0.0–1.0**, or **-1** on error. Demo Identify default threshold is **0.67**. |
+| **Return value** | Similarity **0.0–1.0**, or **-1** on error. Demo Identify default threshold is **0.80**. |
 
 #### <mark style="color:orange;">setLandmarkMode:</mark> This API is used to set the landmark model <a href="#setlandmarkmode" id="setlandmarkmode"></a>
 
@@ -301,7 +301,7 @@ The demo is the same five-tab app on every platform.
 
 Licenses are **offline**. The sample key is only for the demo bundle. Request a new license key if you change the demo bundle.
 
-Identify default threshold is **0.67**. Liveness demo default is **0.5**.
+Identify default threshold is **0.80**. Liveness demo default is **0.5**.
 
 ### Integrate into your own app
 
@@ -325,7 +325,7 @@ Yes. Once activated with a license key for the demo bundle ID or your own, every
 
 **What is the default face match threshold on iOS?**
 
-The demo's Identify threshold is 0.67, and the liveness default is 0.5.
+The demo's Identify threshold is 0.80, and the liveness default is 0.5.
 
 **Which iOS version is required?**
 

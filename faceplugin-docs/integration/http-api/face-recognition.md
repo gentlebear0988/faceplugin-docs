@@ -1,8 +1,8 @@
 ---
 description: >-
   Faceplugin Face Recognition HTTP API. POST /api/detect, /api/quality,
-  /api/feature, /api/match, and /api/similarity on port 8092. JSON or form-data.
-  CPU only.
+  /api/feature, /api/match, /api/similarity, and 1:N /api/identify with a local
+  gallery on port 8092. JSON or form-data. CPU only.
 icon: face-viewfinder
 layout:
   width: default
@@ -32,9 +32,13 @@ This is the **still-image** Face Recognition API. It runs on Linux Docker image 
 
 Shared routes (health, machine code, activate, license status): [Shared endpoints](shared.md).
 
-Process POSTs return **engine JSON**. There is **no** `POST /api/identify` on the server. There is no server-side 1:N gallery. Store templates in **your** database. Compare them with `/api/similarity`.
+The server supports **1:N identification**. Enroll people in the built-in local gallery, then search it with [`POST /api/identify`](#post-api-identify). You can also store templates in **your** database and compare them with `/api/similarity`.
 
-A call without a recognition license returns `code` 8 with `licenseError`.
+Every route answers under `/api/v1` (for example `/api/v1/identify`) and at the older `/api` path. Interactive reference: `http://127.0.0.1:8092/docs`.
+
+`detect`, `quality`, `feature`, `match` and `similarity` return **engine JSON**. The gallery routes (`identify`, `similar`, `persons`, `faces`, `settings`) return the **envelope**, with the result in `data`.
+
+A call without a recognition license returns HTTP 400 with envelope `code` **-1** and `"Invalid license"`.
 
 Face liveness is a separate service on port **8093** — see [`POST /api/liveness`](face-liveness.md).
 
@@ -141,6 +145,72 @@ Compare **two templates** you already extracted.
 ```
 
 Aliases: `template1` / `template2`. Missing features return envelope `code: -1`. Both features must decode to the **same length**. Form-data uses **text** fields (not files).
+
+### 1:N gallery
+
+The gallery holds **persons**, and each person can hold several photos. It is stored on your server in `data/` (SQLite, face crops and original photos). In Docker, mount a volume there or the gallery is lost when the container is recreated. See [Face Recognition Docker](../../products/face-recognition-sdk/recognition/server-sdk/face-recognition-linux-sdk.md).
+
+| Route | Role |
+| ----- | ---- |
+| `GET /api/persons` | List or search people |
+| `POST /api/persons` | Enroll one face |
+| `GET` / `PATCH` / `DELETE /api/persons/{id}` | Read, rename or delete a person |
+| `DELETE /api/persons` | Delete the whole gallery. Needs `confirm=true` |
+| `POST /api/persons/import` | Enroll a server folder. Off unless `FACESDK_IMPORT_ROOT` is set |
+| `DELETE /api/faces/{id}` · `GET /api/faces/{id}/image` | Delete or fetch one photo |
+| `GET` / `PATCH /api/settings` | Match threshold and duplicate check |
+
+### `POST /api/persons`
+
+Enroll a photo that shows exactly one face.
+
+```bash
+curl -s -X POST http://127.0.0.1:8092/api/persons \
+  -F "image=@anna.jpg" -F "name=Anna Lee"
+```
+
+| Field | Meaning |
+| ----- | ------- |
+| `image` | Required. Base64 in JSON, or a file in form-data |
+| `name`, `note` | Optional text |
+| `person_id` | Add the photo to this existing person |
+| `merge_by_name` | `true` adds the photo to an existing person with the same name. The faces are not compared, so use it only when names are unique |
+| `on_duplicate` | When the face matches another person: `reject` (default), `add` or `new` |
+| `check_quality` | `true` also rejects poor photos. Default `false` |
+
+### `POST /api/identify`
+
+Search the gallery for **every face** in a photo (1:N).
+
+```bash
+curl -s -X POST http://127.0.0.1:8092/api/identify \
+  -F "image=@probe.jpg" -F "top_k=5"
+```
+
+| Field | Meaning |
+| ----- | ------- |
+| `image` | Required |
+| `top_k` | Candidates per face, 1 to 100. Default **5** |
+| `threshold` | Match threshold for this request. Default: the stored setting, **0.81** out of the box |
+
+`data.faces[]` has one entry per face, with `status` (`identified` or `no_match`), `best`, and ranked `candidates` (`person_id`, `name`, `face_id`, `similarity`). This server does not check liveness.
+
+### `POST /api/similar`
+
+Lists pairs of **different enrolled people** whose faces look alike, to find possible duplicates. It takes an optional `threshold` and `limit`, and **no image**. To search with a photo, use `/api/identify`.
+
+### Gallery error codes
+
+| `code` | HTTP | Meaning |
+| -----: | ---: | ------- |
+| -1 | 400 | Bad input or invalid license |
+| -2 | 400 | No face found |
+| -4 | 403 | Folder import is disabled or outside the allowed folder |
+| -5 | 413 | Request too large |
+| -6 | 400 | More than one face in an enrollment photo |
+| -7 | 409 | Duplicate of another person |
+| -8 | 422 | Photo quality too low |
+| -10 | 404 | Not found |
 
 ### Related documentation
 

@@ -386,7 +386,7 @@ public static float similarityCalculation(byte[] feature1, byte[] feature2);
 
 | **Input**        | <ul><li><strong>feature1</strong> (byte[]): The first face template</li><li><strong>feature2</strong> (byte[]): The second face template</li></ul> |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Return value** | A float similarity score. Demo Identify default threshold is **0.67**.                                                                             |
+| **Return value** | A float similarity score. Demo Identify default threshold is **0.80**.                                                                             |
 
 `similarity(byte[] feature1, byte[] feature2)` is an alias of `similarityCalculation`.
 
@@ -434,7 +434,7 @@ Call in this order: `startVideoWorker` → `syncVideoWorkerDatabase(templates)` 
 
 ```java
 FaceRecognitionSDK.startVideoWorker(config);
-FaceRecognitionSDK.syncVideoWorkerDatabase(templates, 0.67f);
+FaceRecognitionSDK.syncVideoWorkerDatabase(templates, 0.80f);
 FaceRecognitionSDK.addVideoWorkerFrame(bitmap);
 FaceRecognitionSDK.stopVideoWorker();
 ```
@@ -544,7 +544,7 @@ Yes. Once activated with a license key bound to the demo app ID or your own, eve
 
 **What is the default face match threshold?**
 
-The demo's Identify threshold is 0.67. Mobile Identify also includes passive 2D liveness, with a default liveness threshold of 0.5.
+The demo's Identify threshold is 0.80. Mobile Identify also includes passive 2D liveness, with a default liveness threshold of 0.5.
 
 **What Android version and devices are supported?**
 

@@ -34,9 +34,9 @@ This API scores **one RGB JPEG** for presentation attacks. Examples include a pr
 
 It runs on Docker image `faceplugin/face-liveness` and on the Windows app. Default port **8093**. The engine is **CPU only**.
 
-The HTTP API is **passive only**: it scores one finished image and asks nothing of the user. Active liveness — an anti-spoofing gate followed by a shuffled challenge sequence — exists only in the mobile SDKs.
+The HTTP API is **passive only**: it scores one finished image and asks nothing of the user. Active liveness — an anti-spoofing gate followed by a shuffled challenge sequence — is in the mobile SDKs. For active liveness checked on a server, see [Recognition + Active Liveness server](../../products/face-recognition-sdk/recognition-and-liveness/README.md#on-the-server) (port **8094**).
 
-Shared routes: [Shared endpoints](shared.md). A call without a liveness license returns `code` 8 with `licenseError`.
+Shared routes: [Shared endpoints](shared.md). A call without a liveness license returns envelope `code` **-1** and `"Invalid license"`.
 
 Face Recognition runs as its own service on port **8092** and does not expose `/api/liveness`. See [Face Recognition HTTP API](face-recognition.md).
 
@@ -97,7 +97,7 @@ Failure shapes:
 ```
 
 ```json
-{ "success": false, "code": 8, "message": "This license does not include liveness", "licenseError": "…", "data": null }
+{ "success": false, "code": -1, "message": "Invalid license", "request_id": null, "data": { "activated": false, "license": { "licensed": false } } }
 ```
 
 Any other engine error reports `code` and `status` `-19`.

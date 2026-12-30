@@ -14,7 +14,7 @@ Short definitions for terms used across Faceplugin docs. For product choice, see
 
 | Term                                          | Meaning                                                                                                                            |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| **Face Recognition**                          | Detect faces, extract a face **template**, and compare faces (1:1 or mobile 1:N).                                                  |
+| **Face Recognition**                          | Detect faces, extract a face **template**, and compare faces (1:1 or 1:N).                                                  |
 | **Face Liveness**                             | Face **anti-spoofing** — is the camera seeing a live person, or a photo/screen/mask? Passive everywhere, plus active challenges on mobile. |
 | **ID Document Recognition** (Document Reader) | Classify and read ID documents (passport OCR, MRZ, barcode, optional authenticity).                                                |
 | **ID Document Liveness**                      | Document **authenticity only** (no OCR) — is the ID image a real card or a spoof?                                                  |
@@ -26,11 +26,11 @@ Short definitions for terms used across Faceplugin docs. For product choice, see
 | Term                         | Meaning                                                                                                                                                                                                             |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **1:1**                      | Compare two faces (or two templates) — “is this the same person?”                                                                                                                                                   |
-| **1:N Identify**             | Compare one face against **many** enrolled templates. On mobile, Face Recognition demos do this with VideoWorker. The server HTTP API has **no** built-in gallery — you store templates and call `/api/similarity`. |
+| **1:N Identify**             | Compare one face against **many** enrolled templates. On mobile, Face Recognition demos do this with VideoWorker. The Face Recognition server does it with `POST /api/identify` over a local gallery. |
 | **Template / embedding**     | Numeric face feature vector from `templateExtraction` / `POST /api/feature`. You store it in **your** database.                                                                                                     |
-| **Similarity / match score** | How alike two templates (or images) are. Mobile Identify default match threshold **0.67**.                                                                                                                          |
+| **Similarity / match score** | How alike two templates (or images) are. Default match threshold: mobile Identify **0.80**, server gallery **0.81**.                                                                                                                          |
 | **Passive liveness**         | Anti-spoofing **without** a smile / turn-head challenge. Score a frame or JPEG.                                                                                                                                     |
-| **Active liveness**          | User must follow a challenge. Built into the Face Liveness **mobile** SDK: the face passes an anti-spoofing gate first, then answers a shuffled sequence (blink, smile, turn left/right, look up/down, move closer). The Face Liveness **server** SDK is passive only. |
+| **Active liveness**          | User must follow a challenge. Built into the Face Liveness **mobile** SDK: the face passes an anti-spoofing gate first, then answers a shuffled sequence (blink, smile, turn left/right, look up/down, move closer). The Face Liveness **server** SDK is passive only; the Recognition + Active Liveness server (**8094**) checks a recorded video. |
 | **PAD**                      | Presentation-attack detection — another name for face (or document) anti-spoofing.                                                                                                                                  |
 | **Liveness score**           | Face Liveness: score **≥ 0.5** → Real / pass (default in these docs).                                                                                                                                               |
 
@@ -53,7 +53,8 @@ Short definitions for terms used across Faceplugin docs. For product choice, see
 | **Port 8082**            | ID Document Recognition HTTP API                                                                                                                                                 |
 | **Port 8092**            | Face Recognition HTTP API (detect, quality, template, 1:1 match, 1:N identify)                                                                              |
 | **Port 8093**            | Face Liveness HTTP API                                                                                                                                                           |
-| **Port 8086**            | ID Document Liveness HTTP API                                                                                                                                                    |
+| **Port 8094**            | Recognition + Active Liveness HTTPS API |
+| **Port 8084**            | ID Document Liveness HTTP API                                                                                                                                                    |
 
 ## Standards (as used in these docs)
 
